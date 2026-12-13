@@ -8,15 +8,15 @@ const whatsappUrl = getWhatsAppUrl(`Hola ${site.brand}, deseo consultar si tiene
 const phoneTel = getPhoneTel();
 ---
 
-<section id="contacto" class="scroll-mt-28 py-14 sm:py-16 lg:py-20 bg-white border-t border-slate-200">
+<section id="contacto" class="scroll-mt-28 py-14 sm:py-16 lg:py-20 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
   <div class="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
     
     <!-- Encabezado de Sección -->
     <div class="max-w-3xl mb-12">
-      <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-navy">
+      <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-navy dark:text-white">
         Zonas de Reparto en la Provincia de Chiclayo
       </h2>
-      <p class="mt-3 text-base text-content-muted leading-relaxed">
+      <p class="mt-3 text-base text-content-muted dark:text-slate-300 leading-relaxed">
         Contamos con despacho directo en los distritos de la provincia. Consulta la disponibilidad en el mapa interactivo o contáctanos por WhatsApp o llamada directa:
       </p>
     </div>
@@ -33,10 +33,10 @@ const phoneTel = getPhoneTel();
       <div class="lg:col-span-5 space-y-6 max-w-lg mx-auto lg:max-w-none w-full">
         
         <div>
-          <h3 class="font-heading text-xl sm:text-2xl font-extrabold text-brand-navy">
+          <h3 class="font-heading text-xl sm:text-2xl font-extrabold text-brand-navy dark:text-white">
             Canales Directos de Pedidos
           </h3>
-          <p class="mt-1 text-xs sm:text-sm text-content-muted leading-relaxed">
+          <p class="mt-1 text-xs sm:text-sm text-content-muted dark:text-slate-300 leading-relaxed">
             Comunícate directamente con nuestro equipo de despacho para verificar stock y coordinar tu entrega.
           </p>
         </div>
@@ -50,7 +50,7 @@ const phoneTel = getPhoneTel();
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="group block w-full rounded-xl border border-emerald-500/30 bg-emerald-50/30 p-3 sm:p-3.5 shadow-2xs transition-all duration-200 hover:border-emerald-500 hover:bg-emerald-50/70 hover:shadow-md hover:shadow-emerald-500/10 active:scale-[0.99] cursor-pointer"
+              class="group block w-full rounded-xl border border-emerald-500/30 bg-emerald-50/30 dark:bg-emerald-950/30 p-3 sm:p-3.5 shadow-2xs transition-all duration-200 hover:border-emerald-500 hover:bg-emerald-50/70 dark:hover:bg-emerald-950/50 hover:shadow-md hover:shadow-emerald-500/10 active:scale-[0.99] cursor-pointer"
               aria-label={`Pedir gas por WhatsApp al +${contact.whatsappNumber}`}
             >
               <div class="flex items-center gap-3 sm:gap-3.5">
@@ -59,17 +59,17 @@ const phoneTel = getPhoneTel();
                 </div>
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center justify-between gap-2">
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
                       WhatsApp de Pedidos
                     </p>
-                    <span class="inline-flex items-center gap-1 rounded-md bg-emerald-100/90 px-2 py-0.5 text-[11px] font-semibold text-emerald-800 transition-colors group-hover:bg-emerald-200">
+                    <span class="inline-flex items-center gap-1 rounded-md bg-emerald-100/90 dark:bg-emerald-900/70 px-2 py-0.5 text-[11px] font-semibold text-emerald-800 dark:text-emerald-200 transition-colors group-hover:bg-emerald-200 dark:group-hover:bg-emerald-800">
                       Chatear <span class="group-hover:translate-x-0.5 transition-transform">→</span>
                     </span>
                   </div>
-                  <p class="text-sm sm:text-base font-bold text-slate-800 transition-colors group-hover:text-emerald-700 truncate mt-0.5">
+                  <p class="text-sm sm:text-base font-bold text-slate-800 dark:text-white transition-colors group-hover:text-emerald-700 dark:group-hover:text-emerald-300 truncate mt-0.5">
                     {contact.whatsappNumber}
                   </p>
-                  <p class="text-[11px] text-slate-500 mt-0.5">
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                     Atención y despacho inmediato
                   </p>
                 </div>
@@ -110,28 +110,28 @@ const phoneTel = getPhoneTel();
           {phoneTel ? (
             <a
               href={phoneTel}
-              class="group block w-full rounded-xl border border-slate-200 bg-white p-3 sm:p-3.5 shadow-2xs transition-all duration-200 hover:border-brand-navy hover:bg-slate-50/80 hover:shadow-md hover:shadow-brand-navy/5 active:scale-[0.99] cursor-pointer"
+              class="group block w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 sm:p-3.5 shadow-2xs transition-all duration-200 hover:border-brand-navy dark:hover:border-brand-orange hover:bg-slate-50/80 dark:hover:bg-slate-800/80 hover:shadow-md hover:shadow-brand-navy/5 active:scale-[0.99] cursor-pointer"
               aria-label={`Llamar a central telefónica: ${contact.phoneNumber || "(01) 613-3333"}`}
             >
               <div class="flex items-center gap-3 sm:gap-3.5">
-                <div class="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-brand-navy text-white shadow-xs transition-transform duration-200 group-hover:scale-105">
+                <div class="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-brand-navy dark:bg-brand-orange text-white shadow-xs transition-transform duration-200 group-hover:scale-105">
                   <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-5.5 sm:w-5.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                   </svg>
                 </div>
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center justify-between gap-2">
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                       Central Telefónica
                     </p>
-                    <span class="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-brand-navy transition-colors group-hover:bg-brand-navy group-hover:text-white">
+                    <span class="inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-semibold text-brand-navy dark:text-slate-200 transition-colors group-hover:bg-brand-navy dark:group-hover:bg-brand-orange group-hover:text-white">
                       Llamar <span class="group-hover:translate-x-0.5 transition-transform">→</span>
                     </span>
                   </div>
-                  <p class="text-sm sm:text-base font-bold text-slate-800 transition-colors group-hover:text-brand-navy truncate mt-0.5">
+                  <p class="text-sm sm:text-base font-bold text-slate-800 dark:text-white transition-colors group-hover:text-brand-navy dark:group-hover:text-brand-orange truncate mt-0.5">
                     {contact.phoneNumber || "(01) 613-3333"}
                   </p>
-                  <p class="text-[11px] text-slate-500 mt-0.5">
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                     Llamadas directas para pedidos
                   </p>
                 </div>
@@ -155,15 +155,15 @@ const phoneTel = getPhoneTel();
           )}
 
           <!-- Horario de Despacho (Informativo, limpio y compacto) -->
-          <div class="flex items-center gap-3.5 rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 text-xs text-slate-600">
-            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
+          <div class="flex items-center gap-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-3.5 text-xs text-slate-600 dark:text-slate-300">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
             <div>
-              <p class="font-bold text-brand-navy">Horario de Despacho Continuo</p>
-              <p class="text-slate-600 mt-0.5">{contact.businessHours} • Lunes a Domingo</p>
+              <p class="font-bold text-brand-navy dark:text-white">Horario de Despacho Continuo</p>
+              <p class="text-slate-600 dark:text-slate-300 mt-0.5">{contact.businessHours} • Lunes a Domingo</p>
             </div>
           </div>
 

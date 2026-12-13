@@ -9,8 +9,7 @@ interface Props {
 const { variant = 'dark', className = '', size = 'md', loading = 'eager' } = Astro.props;
 
 // Versiones WebP de alta fidelidad y máxima compresión
-const logoSrc = variant === 'light' ? '/images/logoOscuro.webp' : '/images/logoClaro.webp';
-const altText = "Línea Gas";
+const altText = "Línea Gas - Distribuidora de gas a domicilio en Chiclayo";
 
 // Tamaños balanceados y 100% compatibles con Tailwind estándar
 const sizeClasses = {
@@ -21,13 +20,36 @@ const sizeClasses = {
 ---
 
 <div class={`inline-flex items-center select-none ${className}`}>
-  <img
-    src={logoSrc}
-    alt={altText}
-    class={`${sizeClasses} w-auto object-contain transition-transform duration-200 hover:scale-[1.02]`}
-    loading={loading}
-    decoding="async"
-    width="220"
-    height="64"
-  />
+  {variant === 'light' ? (
+    <img
+      src="/images/logoOscuro.webp"
+      alt={altText}
+      class={`${sizeClasses} w-auto object-contain transition-transform duration-200 hover:scale-[1.02]`}
+      loading={loading}
+      decoding="async"
+      width="220"
+      height="64"
+    />
+  ) : (
+    <>
+      <img
+        src="/images/logoClaro.webp"
+        alt={altText}
+        class={`${sizeClasses} w-auto object-contain transition-transform duration-200 hover:scale-[1.02] dark:hidden`}
+        loading={loading}
+        decoding="async"
+        width="220"
+        height="64"
+      />
+      <img
+        src="/images/logoOscuro.webp"
+        alt={altText}
+        class={`${sizeClasses} w-auto object-contain transition-transform duration-200 hover:scale-[1.02] hidden dark:block`}
+        loading={loading}
+        decoding="async"
+        width="220"
+        height="64"
+      />
+    </>
+  )}
 </div>

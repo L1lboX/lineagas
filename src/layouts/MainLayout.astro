@@ -98,6 +98,7 @@ const productSchemas = site.brands.flatMap((brand) => {
     },
     "offers": {
       "@type": "Offer",
+      "price": product.price.toFixed(2),
       "priceCurrency": "PEN",
       "availability": "https://schema.org/InStock",
       "url": `${siteUrl}/#productos`,
@@ -108,10 +109,24 @@ const productSchemas = site.brands.flatMap((brand) => {
   }));
 });
 
+// Schema FAQPage para resultados enriquecidos en Google
+const faqSchema = {
+  "@type": "FAQPage",
+  "@id": `${siteUrl}/#faq`,
+  "mainEntity": site.faqs.map((item) => ({
+    "@type": "Question",
+    "name": item.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": item.answer,
+    },
+  })),
+};
+
 // Grafo unificado de datos estructurados Schema.org
 const structuredData = {
   "@context": "https://schema.org",
-  "@graph": [localBusinessSchema, ...productSchemas],
+  "@graph": [localBusinessSchema, ...productSchemas, faqSchema],
 };
 ---
 
@@ -171,10 +186,17 @@ const structuredData = {
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
-    <!-- Schema.org JSON-LD (LocalBusiness + Products) -->
+    <!-- Schema.org JSON-LD (LocalBusiness + Products + FAQPage) -->
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
+    <!-- Inicialización inmediata del tema para evitar parpadeo (FOUC) -->
+    <script is:inline>
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    </script>
   </head>
-  <body class="min-h-screen flex flex-col bg-white text-content antialiased overflow-x-hidden">
+  <body class="min-h-screen flex flex-col bg-white dark:bg-slate-950 text-content dark:text-slate-100 antialiased overflow-x-hidden transition-colors duration-200">
     <!-- Header Fijo / Sticky -->
     <Header />
 

@@ -6,6 +6,7 @@ export interface GasProduct {
   valveType: string;
   description: string;
   badge: string;
+  price: number;
   image: string;
   isPlaceholder: boolean;
 }
@@ -20,6 +21,7 @@ export interface GasBrand {
   image45?: string;
   hasValve?: boolean;
   imageValve?: string;
+  valvePrice?: number;
   products: {
     regular: GasProduct;
     premium: GasProduct;
@@ -88,6 +90,7 @@ export const site = {
       image45: "/images/products/costaGas45.webp",
       hasValve: true,
       imageValve: "/images/products/valvulaPrmCosta.webp",
+      valvePrice: 60,
       products: {
         regular: {
           id: "costagas-10kg-regular",
@@ -97,6 +100,7 @@ export const site = {
           valveType: "Válvula de rosca estándar",
           description: "Conexión tradicional, pesaje exacto y flama constante para el día a día.",
           badge: "Línea Tradicional",
+          price: 65,
           image: "/images/products/costaGas.webp",
           isPlaceholder: false,
         },
@@ -108,6 +112,7 @@ export const site = {
           valveType: "Válvula de seguridad acople rápido (Click-on)",
           description: "Sistema de conexión rápida antigoteo con flama azul de máxima pureza.",
           badge: "Línea Premium",
+          price: 65,
           image: "/images/products/costaGas.webp",
           isPlaceholder: false,
         },
@@ -119,6 +124,7 @@ export const site = {
           valveType: "Válvula POL de alto caudal",
           description: "Cilindro de 45 kg de gran capacidad y autonomía para negocios, pollerías y restaurantes.",
           badge: "Línea Comercial / Industrial",
+          price: 230,
           image: "/images/products/costaGas45.webp",
           isPlaceholder: false,
         },
@@ -134,6 +140,7 @@ export const site = {
       image45: "/images/products/solGas45.webp",
       hasValve: true,
       imageValve: "/images/products/valvulaSolgas.webp",
+      valvePrice: 65,
       products: {
         regular: {
           id: "solgas-10kg-regular",
@@ -143,6 +150,7 @@ export const site = {
           valveType: "Válvula tradicional de rosca",
           description: "La alternativa de siempre para el hogar. Peso neto garantizado y rendimiento óptimo.",
           badge: "Línea Tradicional",
+          price: 67,
           image: "/images/products/solGas.webp",
           isPlaceholder: false,
         },
@@ -154,6 +162,7 @@ export const site = {
           valveType: "Válvula acople rápido de alta seguridad",
           description: "Máxima protección familiar, encendido instantáneo y tecnología de sellado hermético.",
           badge: "Línea Premium",
+          price: 67,
           image: "/images/products/solGas.webp",
           isPlaceholder: false,
         },
@@ -165,6 +174,7 @@ export const site = {
           valveType: "Válvula POL reforzada de seguridad",
           description: "Cilindro industrial de 45 kg con flama constante y alto rendimiento continuo.",
           badge: "Línea Comercial / Industrial",
+          price: 239,
           image: "/images/products/solGas45.webp",
           isPlaceholder: false,
         },
@@ -186,6 +196,7 @@ export const site = {
           valveType: "Válvula convencional",
           description: "Ideal para la cocina familiar con excelente relación de costo y duración.",
           badge: "Línea Tradicional",
+          price: 62,
           image: "/images/products/sipanGas.webp",
           isPlaceholder: false,
         },
@@ -197,6 +208,7 @@ export const site = {
           valveType: "Válvula de acople seguro especial",
           description: "Presentación reforzada con mayor eficiencia térmica y conexión segura.",
           badge: "Línea Premium",
+          price: 62,
           image: "/images/products/sipanGas.webp",
           isPlaceholder: false,
         },
@@ -242,6 +254,20 @@ export const site = {
       title: "Información y seguridad clara",
       description: "Pesaje conforme, precintos íntegros y canales de atención transparentes para tu total tranquilidad.",
       icon: "shield",
+    },
+  ],
+  faqs: [
+    {
+      question: "¿Cuentan con registro oficial de OSINERGMIN y cuál es su código?",
+      answer: "Sí, en Línea Gas somos distribuidores formales acreditados ante OSINERGMIN con Registro Oficial N.° 183414-202-141125. Todos nuestros balones cuentan con precinto de garantía termocontraíble oficial, peso exacto garantizado de planta y base, y cumplen rigurosamente las normas técnicas de seguridad peruanas.",
+    },
+    {
+      question: "¿Cómo sé que el balón viene con el peso exacto?",
+      answer: "Nuestros balones vienen con peso exacto calibrado directamente desde la planta envasadora oficial y verificado en nuestra base central. Llegan a tu domicilio con el precinto termocontraíble de fábrica intacto e inviolable, garantizando los 10 kg netos de gas sin adulteraciones.",
+    },
+    {
+      question: "¿Cobran costo adicional por el delivery a domicilio?",
+      answer: "No, el despacho y la instalación técnica con prueba de hermeticidad cero fugas son totalmente gratuitos en nuestra zona de cobertura (Chiclayo, José L. Ortiz, La Victoria, Pimentel, Pomalca y Santa Rosa).",
     },
   ],
 } as const;

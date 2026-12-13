@@ -6,34 +6,34 @@ const { brands, contact } = site;
 const initialBrand = brands[0]; // Costagas por defecto
 ---
 
-<section id="inicio" class="relative overflow-hidden pt-8 pb-14 lg:pt-14 lg:pb-20 bg-gradient-to-b from-white via-slate-50/60 to-white">
+<section id="inicio" class="relative overflow-hidden pt-8 pb-14 lg:pt-14 lg:pb-20 bg-gradient-to-b from-white via-slate-50/60 to-white dark:from-slate-950 dark:via-slate-900/60 dark:to-slate-950">
   <!-- Fondos decorativos sutiles -->
-  <div class="absolute -right-32 -top-32 -z-10 h-96 w-96 rounded-full bg-orange-100/40 blur-3xl" aria-hidden="true"></div>
-  <div class="absolute -left-32 top-1/2 -z-10 h-80 w-80 rounded-full bg-blue-100/40 blur-3xl" aria-hidden="true"></div>
+  <div class="absolute -right-32 -top-32 -z-10 h-96 w-96 rounded-full bg-orange-100/40 dark:bg-orange-950/20 blur-3xl" aria-hidden="true"></div>
+  <div class="absolute -left-32 top-1/2 -z-10 h-80 w-80 rounded-full bg-blue-100/40 dark:bg-indigo-950/25 blur-3xl" aria-hidden="true"></div>
 
-  <div class="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-site px-4 sm:px-6 lg:pl-8 lg:pr-20 2xl:px-8">
     <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
       
       <!-- Columna Izquierda: Título H1 e Ilustración del Motorizado -->
       <div class="lg:col-span-6 space-y-4 sm:space-y-5 text-center lg:text-left flex flex-col justify-center items-center lg:items-start">
         
         <!-- Pastilla de Alcance de Servicio -->
-        <div class="inline-flex items-center gap-2 rounded-full bg-orange-50 border border-orange-200/90 px-3.5 py-1 text-xs font-bold text-brand-orange-dark shadow-2xs">
+        <div class="inline-flex items-center gap-2 rounded-full bg-orange-50 dark:bg-orange-950/40 border border-orange-200/90 dark:border-orange-800/50 px-3.5 py-1 text-xs font-bold text-brand-orange-dark dark:text-brand-orange shadow-2xs">
           <span class="h-2 w-2 rounded-full bg-brand-orange animate-pulse"></span>
           <span>Atención rápida en Chiclayo y distritos</span>
         </div>
 
         <!-- Título H1 -->
-        <h1 class="font-heading text-3xl font-extrabold tracking-tight text-brand-navy sm:text-4xl lg:text-5xl lg:leading-[1.12]">
-          Tu balón de gas a domicilio en Chiclayo, <span class="text-brand-orange-dark">rápido y seguro.</span>
+        <h1 class="font-heading text-3xl font-extrabold tracking-tight text-brand-navy dark:text-white sm:text-4xl lg:text-5xl lg:leading-[1.12]">
+          Tu balón de gas a domicilio en Chiclayo, <span class="text-brand-orange-dark dark:text-brand-orange">rápido y seguro.</span>
         </h1>
 
-        <!-- Canales Directos de Pedidos al Inicio -->
+        <!-- Canales Directos de Pedidos al Inicio (+10% tamaño de fuente) -->
         <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
           <!-- Botón Central Telefónica -->
           <a
             href="tel:074603053"
-            class="inline-flex items-center gap-2 rounded-xl bg-brand-navy hover:bg-slate-900 text-white px-4 py-2.5 text-xs sm:text-sm font-bold shadow-md shadow-brand-navy/10 transition active:scale-95 cursor-pointer"
+            class="inline-flex items-center gap-2 rounded-xl bg-brand-navy hover:bg-slate-900 dark:bg-slate-800 dark:hover:bg-slate-700 text-white px-4 py-2.5 text-[13.5px] sm:text-[15.5px] font-bold shadow-md shadow-brand-navy/10 transition active:scale-95 cursor-pointer"
             title="Llamar a central telefónica"
           >
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-brand-orange shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -47,7 +47,7 @@ const initialBrand = brands[0]; // Costagas por defecto
             href={`https://wa.me/${contact.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent('Hola Línea Gas, deseo pedir gas a domicilio en Chiclayo.')}`}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2ee020] via-[#25c818] to-[#1ea812] hover:brightness-105 text-white px-4 py-2.5 text-xs sm:text-sm font-extrabold shadow-md shadow-emerald-600/20 transition active:scale-95 cursor-pointer"
+            class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2ee020] via-[#25c818] to-[#1ea812] hover:brightness-105 text-white px-4 py-2.5 text-[13.5px] sm:text-[15.5px] font-extrabold shadow-md shadow-emerald-600/20 transition active:scale-95 cursor-pointer"
             title="Pedir gas por WhatsApp"
           >
             <WhatsAppIcon className="h-4.5 w-4.5 text-white shrink-0" size={18} />
@@ -75,40 +75,40 @@ const initialBrand = brands[0]; // Costagas por defecto
         <div class="relative mx-auto max-w-lg w-full">
           
           <!-- Tarjeta del Configurador -->
-          <div class="rounded-3xl bg-white p-4 sm:p-6 lg:p-7 shadow-2xl border border-slate-200/90 relative z-10 w-full">
+          <div class="rounded-3xl bg-white dark:bg-slate-900 p-4 sm:p-6 lg:p-7 shadow-2xl border border-slate-200/90 dark:border-slate-800 relative z-10 w-full">
             
             <!-- Encabezado de la Tarjeta -->
-            <div class="flex items-center justify-between pb-3.5 border-b border-slate-100">
+            <div class="flex items-center justify-between pb-3.5 border-b border-slate-100 dark:border-slate-800">
               <div>
-                <span class="text-[11px] font-black uppercase tracking-wider text-brand-orange-dark">
+                <span class="text-[11px] font-black uppercase tracking-wider text-brand-orange-dark dark:text-brand-orange">
                   Haz tu pedido directo
                 </span>
-                <h2 class="font-heading text-lg sm:text-xl font-extrabold text-brand-navy leading-tight">
+                <h2 class="font-heading text-lg sm:text-xl font-extrabold text-brand-navy dark:text-white leading-tight">
                   Configura tu Balón de Gas
                 </h2>
               </div>
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700 border border-emerald-200">
-                <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-1 text-[10px] sm:text-[11px] font-bold text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 whitespace-nowrap shrink-0">
+                <span class="h-2 w-2 shrink-0 rounded-full bg-emerald-500 animate-pulse"></span>
                 Atención activa
               </span>
             </div>
 
             <!-- 1. Selector de Marca (Costagas, Solgas, Sipán Gas) -->
             <div class="mt-4">
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
                 1. Selecciona la marca:
               </label>
-              <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-2xl border border-slate-200">
+              <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
                 {brands.map((brand, index) => {
                   const isInitial = index === 0;
                   return (
                     <button
                       type="button"
                       data-brand-id={brand.id}
-                      class={`hero-brand-btn py-2 px-1.5 sm:px-2 rounded-xl text-xs sm:text-[13px] font-heading font-extrabold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange-dark text-center truncate ${
+                      class={`hero-brand-btn py-2 px-1 sm:px-2 rounded-xl text-[11px] sm:text-[13px] font-heading font-extrabold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange-dark text-center whitespace-nowrap ${
                         isInitial
-                          ? "bg-brand-navy text-white shadow-md active-brand hover:text-white"
-                          : "text-slate-600 hover:text-brand-navy hover:bg-white/80"
+                          ? "bg-brand-navy dark:bg-brand-orange text-white shadow-md active-brand hover:text-white"
+                          : "text-slate-600 dark:text-slate-300 hover:text-brand-navy dark:hover:text-white hover:bg-white/80 dark:hover:bg-slate-700"
                       }`}
                     >
                       {brand.name}
@@ -118,46 +118,51 @@ const initialBrand = brands[0]; // Costagas por defecto
               </div>
             </div>
 
-            <!-- 2. Visualización Dinámica del Balón y Presentación (Compacto y Optimizado) -->
-            <div class="mt-3.5 grid grid-cols-12 gap-3 sm:gap-3.5 items-center bg-surface-soft p-3 sm:p-3.5 rounded-2xl border border-slate-200/80">
+            <!-- 2. Visualización Dinámica del Balón y Presentación (Espaciado cómodo en móvil y laptop) -->
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-5 items-center bg-surface-soft dark:bg-slate-800/70 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80">
               
-              <!-- Imagen del Balón (sin contenedor blanco, mayor escala e impacto visual) -->
-              <div class="col-span-5 flex flex-col items-center justify-center py-1">
-                <div id="hero-image-container" class="relative z-10 w-full h-[155px] sm:h-[175px] flex items-center justify-center transition-all duration-300">
+              <!-- Imagen del Balón -->
+              <div class="sm:col-span-5 flex flex-col items-center justify-center py-1">
+                <div id="hero-image-container" class="relative z-10 w-full h-40 sm:h-[180px] flex items-center justify-center transition-all duration-300">
                   <img
                     id="hero-product-img"
                     src={initialBrand.image}
                     alt={`${initialBrand.name} Balón 10 kg`}
-                    class="w-auto h-full max-h-[155px] sm:max-h-[175px] object-contain drop-shadow-md transition-all duration-300 hover:scale-105 select-none"
+                    class="w-auto h-full max-h-40 sm:max-h-[180px] object-contain drop-shadow-md transition-all duration-300 hover:scale-105 select-none"
                     loading="eager"
                     decoding="async"
                   />
                 </div>
               </div>
 
-              <!-- Selector de Presentación en Botones Compactos -->
-              <div class="col-span-7 space-y-1.5">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span id="hero-tier-badge" class="inline-flex items-center gap-1 rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-brand-navy border border-blue-200 transition-all duration-300">
+              <!-- Detalle, Precio y Selectores de Presentación -->
+              <div class="sm:col-span-7 space-y-2.5 text-center sm:text-left">
+                <div class="flex items-center justify-center sm:justify-start gap-1.5 flex-wrap">
+                  <span id="hero-tier-badge" class="inline-flex items-center gap-1 rounded-full bg-blue-100 dark:bg-indigo-950 px-2.5 py-0.5 text-[10px] font-bold text-brand-navy dark:text-indigo-200 border border-blue-200 dark:border-indigo-800 transition-all duration-300">
                     LÍNEA REGULAR
                   </span>
-                  <span id="hero-capacity-badge" class="rounded-full bg-slate-200/80 px-2 py-0.5 text-[10px] font-bold text-slate-700">
+                  <span id="hero-capacity-badge" class="rounded-full bg-slate-200/80 dark:bg-slate-700 px-2.5 py-0.5 text-[10px] font-bold text-slate-700 dark:text-slate-200">
                     10 kg
                   </span>
                 </div>
 
-                <p id="hero-product-title" class="font-heading text-xs sm:text-sm font-extrabold text-brand-navy leading-tight truncate">
-                  {initialBrand.products.regular.name}
-                </p>
+                <div class="flex items-baseline justify-between gap-2 flex-wrap">
+                  <p id="hero-product-title" class="font-heading text-sm sm:text-base font-extrabold text-brand-navy dark:text-white leading-snug">
+                    {initialBrand.products.regular.name}
+                  </p>
+                  <span id="hero-product-price" class="font-heading text-lg sm:text-xl font-black text-brand-orange-dark dark:text-brand-orange whitespace-nowrap">
+                    S/ {initialBrand.products.regular.price.toFixed(2)}
+                  </span>
+                </div>
 
-                <!-- Botones Optimizados: Regular y Premium lado a lado para no ocupar tanto espacio vertical -->
-                <div id="hero-tiers-container" class="space-y-1.5 pt-0.5">
-                  <!-- Fila 1: Presentaciones 10 kg (Regular y Premium compactos) -->
-                  <div class="grid grid-cols-2 gap-1.5">
+                <!-- Botones de Presentación -->
+                <div id="hero-tiers-container" class="space-y-2 pt-0.5">
+                  <!-- Fila 1: Presentaciones 10 kg -->
+                  <div class="grid grid-cols-2 gap-2">
                     <button
                       type="button"
                       id="hero-tier-regular-btn"
-                      class="hero-tier-btn w-full flex items-center justify-center rounded-xl py-1.5 sm:py-2 px-2 border-2 border-brand-navy bg-brand-navy text-white hover:text-white text-xs font-bold transition-all shadow-xs text-center"
+                      class="hero-tier-btn w-full flex items-center justify-center rounded-xl py-2 px-2.5 border-2 border-brand-navy dark:border-brand-orange bg-brand-navy dark:bg-brand-orange text-white hover:text-white text-xs font-bold transition-all shadow-xs text-center"
                       data-tier="regular"
                     >
                       10 kg Regular
@@ -166,7 +171,7 @@ const initialBrand = brands[0]; // Costagas por defecto
                     <button
                       type="button"
                       id="hero-tier-premium-btn"
-                      class="hero-tier-btn w-full flex items-center justify-center rounded-xl py-1.5 sm:py-2 px-2 border-2 border-slate-200 bg-white text-slate-700 hover:text-brand-navy text-xs font-bold hover:border-slate-300 transition-all text-center"
+                      class="hero-tier-btn w-full flex items-center justify-center rounded-xl py-2 px-2.5 border-2 border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:text-brand-navy dark:hover:text-white text-xs font-bold hover:border-slate-300 dark:hover:border-slate-500 transition-all text-center"
                       data-tier="premium"
                     >
                       10 kg Premium
@@ -177,7 +182,7 @@ const initialBrand = brands[0]; // Costagas por defecto
                   <button
                     type="button"
                     id="hero-tier-45-btn"
-                    class="hero-tier-btn w-full flex items-center justify-center rounded-xl py-1.5 sm:py-2 px-3 border-2 border-slate-200 bg-white text-slate-700 hover:text-brand-navy text-xs font-bold hover:border-slate-300 transition-all text-center"
+                    class="hero-tier-btn w-full flex items-center justify-center rounded-xl py-2 px-3 border-2 border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:text-brand-navy dark:hover:text-white text-xs font-bold hover:border-slate-300 dark:hover:border-slate-500 transition-all text-center"
                     data-tier="industrial45"
                   >
                     45 kg Industrial
@@ -192,25 +197,25 @@ const initialBrand = brands[0]; // Costagas por defecto
               
               <!-- Selector de Cantidad -->
               <div class="sm:col-span-4">
-                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
                   Cantidad:
                 </label>
-                <div class="flex items-center justify-between sm:justify-center rounded-xl border border-slate-300 bg-slate-50 p-1 w-full max-w-[200px] sm:max-w-none">
+                <div class="flex items-center justify-between sm:justify-center rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-1 w-full">
                   <button
                     type="button"
                     id="hero-qty-minus"
-                    class="h-8 w-8 rounded-lg bg-white border border-slate-200 text-slate-700 font-bold hover:bg-slate-100 flex items-center justify-center active:scale-95 transition"
+                    class="h-8 w-8 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-white font-bold hover:bg-slate-100 dark:hover:bg-slate-600 flex items-center justify-center active:scale-95 transition"
                     aria-label="Disminuir cantidad"
                   >
                     -
                   </button>
-                  <span id="hero-qty-display" class="flex-1 text-center font-heading font-extrabold text-sm text-brand-navy px-2">
+                  <span id="hero-qty-display" class="flex-1 text-center font-heading font-extrabold text-sm text-brand-navy dark:text-white px-2">
                     1
                   </span>
                   <button
                     type="button"
                     id="hero-qty-plus"
-                    class="h-8 w-8 rounded-lg bg-white border border-slate-200 text-slate-700 font-bold hover:bg-slate-100 flex items-center justify-center active:scale-95 transition"
+                    class="h-8 w-8 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-white font-bold hover:bg-slate-100 dark:hover:bg-slate-600 flex items-center justify-center active:scale-95 transition"
                     aria-label="Aumentar cantidad"
                   >
                     +
@@ -220,14 +225,14 @@ const initialBrand = brands[0]; // Costagas por defecto
 
               <!-- Dirección de entrega -->
               <div class="sm:col-span-8">
-                <label for="hero-order-address" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                <label for="hero-order-address" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
                   Dirección o referencia:
                 </label>
                 <input
                   type="text"
                   id="hero-order-address"
                   placeholder="Ej. Urb. Santa Victoria, Calle..."
-                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-navy focus:outline-none focus:ring-1 focus:ring-brand-navy h-[42px]"
+                  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-brand-navy dark:focus:border-brand-orange focus:outline-none focus:ring-1 focus:ring-brand-navy dark:focus:ring-brand-orange h-[42px]"
                 />
               </div>
 
@@ -238,10 +243,10 @@ const initialBrand = brands[0]; // Costagas por defecto
               <button
                 type="button"
                 id="hero-submit-order"
-                class="w-full flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#2ee020] via-[#25c818] to-[#1ea812] py-3.5 px-5 text-center text-sm sm:text-base font-extrabold text-white shadow-lg shadow-emerald-900/15 hover:brightness-105 active:scale-95 transition-all cursor-pointer"
+                class="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#2ee020] via-[#25c818] to-[#1ea812] py-3.5 px-4 sm:px-5 text-center text-[13px] sm:text-base font-extrabold text-white shadow-lg shadow-emerald-900/15 hover:brightness-105 active:scale-95 transition-all cursor-pointer"
               >
-                <WhatsAppIcon className="h-5 w-5" size={22} />
-                <span>Pedir Delivery por WhatsApp</span>
+                <WhatsAppIcon className="h-5 w-5 shrink-0" size={22} />
+                <span id="hero-submit-order-text">Pedir Delivery por WhatsApp · <span class="whitespace-nowrap">S/ {initialBrand.products.regular.price.toFixed(2)}</span></span>
               </button>
             </div>
 
@@ -267,6 +272,8 @@ const initialBrand = brands[0]; // Costagas por defecto
   const tierBadge = document.getElementById('hero-tier-badge');
   const capacityBadge = document.getElementById('hero-capacity-badge');
   const productTitle = document.getElementById('hero-product-title');
+  const productPrice = document.getElementById('hero-product-price');
+  const orderButtonText = document.getElementById('hero-submit-order-text');
   const productImg = document.getElementById('hero-product-img');
   const imageContainer = document.getElementById('hero-image-container');
   const qtyDisplay = document.getElementById('hero-qty-display');
@@ -294,26 +301,37 @@ const initialBrand = brands[0]; // Costagas por defecto
       }
     }
 
-    // 1. Título y Producto
+    // 1. Título, Precio y Producto
     let currentProductName = '';
     let currentProductImage = currentBrand.image;
+    let currentProductPrice = currentBrand.products.regular.price;
 
     if (is45 && currentBrand.products.industrial45) {
       currentProductName = currentBrand.products.industrial45.name;
       currentProductImage = currentBrand.image45 || currentBrand.products.industrial45.image;
+      currentProductPrice = currentBrand.products.industrial45.price;
     } else if (isPremium) {
       currentProductName = currentBrand.products.premium.name;
       currentProductImage = currentBrand.image;
+      currentProductPrice = currentBrand.products.premium.price;
     } else {
       currentProductName = currentBrand.products.regular.name;
       currentProductImage = currentBrand.image;
+      currentProductPrice = currentBrand.products.regular.price;
     }
 
+    const total = (currentProductPrice * currentQty).toFixed(2);
     if (productTitle) productTitle.textContent = currentProductName;
+    if (productPrice) productPrice.textContent = currentQty > 1 ? `S/ ${currentProductPrice.toFixed(2)} c/u` : `S/ ${currentProductPrice.toFixed(2)}`;
+    if (orderButtonText) {
+      orderButtonText.innerHTML = currentQty > 1
+        ? `Pedir Delivery por WhatsApp · <span class="whitespace-nowrap">Total: S/ ${total}</span>`
+        : `Pedir Delivery por WhatsApp · <span class="whitespace-nowrap">S/ ${total}</span>`;
+    }
 
     // 2. Badges: Limpio, corporativo y sin degradados extraños
     if (tierBadge && capacityBadge) {
-      const cleanBadgeClass = 'inline-flex items-center gap-1 rounded-full bg-blue-100 px-2.5 py-0.5 text-[10px] font-bold text-brand-navy border border-blue-200 transition-all duration-300';
+      const cleanBadgeClass = 'inline-flex items-center gap-1 rounded-full bg-blue-100 dark:bg-indigo-950 px-2.5 py-0.5 text-[10px] font-bold text-brand-navy dark:text-indigo-200 border border-blue-200 dark:border-indigo-800 transition-all duration-300';
       
       if (is45) {
         tierBadge.textContent = 'LÍNEA INDUSTRIAL';
@@ -346,9 +364,9 @@ const initialBrand = brands[0]; // Costagas por defecto
       }, 90);
     }
 
-    // 4. Estilos de los botones de presentación (Active = Navy, Inactive = Blanco con borde sutil)
-    const activeClass = 'hero-tier-btn w-full flex items-center justify-center rounded-xl py-1.5 sm:py-2 px-2 border-2 border-brand-navy bg-brand-navy text-white hover:text-white text-xs font-bold transition-all shadow-xs text-center';
-    const inactiveClass = 'hero-tier-btn w-full flex items-center justify-center rounded-xl py-1.5 sm:py-2 px-2 border-2 border-slate-200 bg-white text-slate-700 hover:text-brand-navy hover:border-slate-300 text-xs font-bold transition-all text-center';
+    // 4. Estilos de los botones de presentación (Active = Navy/Orange, Inactive = Blanco/Slate con borde sutil)
+    const activeClass = 'hero-tier-btn w-full flex items-center justify-center rounded-xl py-2 px-2.5 border-2 border-brand-navy dark:border-brand-orange bg-brand-navy dark:bg-brand-orange text-white hover:text-white text-xs font-bold transition-all shadow-xs text-center';
+    const inactiveClass = 'hero-tier-btn w-full flex items-center justify-center rounded-xl py-2 px-2.5 border-2 border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:text-brand-navy dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-500 text-xs font-bold transition-all text-center';
 
     if (tierRegularBtn) {
       tierRegularBtn.className = isRegular ? activeClass : inactiveClass;
@@ -375,11 +393,11 @@ const initialBrand = brands[0]; // Costagas por defecto
         brandButtons.forEach((b) => {
           const isCurrent = b === btn;
           if (isCurrent) {
-            b.classList.add('bg-brand-navy', 'text-white', 'shadow-md', 'active-brand', 'hover:text-white');
-            b.classList.remove('text-slate-600', 'hover:text-brand-navy', 'hover:bg-white/80');
+            b.classList.add('bg-brand-navy', 'dark:bg-brand-orange', 'text-white', 'shadow-md', 'active-brand', 'hover:text-white');
+            b.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:text-brand-navy', 'dark:hover:text-white', 'hover:bg-white/80', 'dark:hover:bg-slate-700');
           } else {
-            b.classList.remove('bg-brand-navy', 'text-white', 'shadow-md', 'active-brand', 'hover:text-white');
-            b.classList.add('text-slate-600', 'hover:text-brand-navy', 'hover:bg-white/80');
+            b.classList.remove('bg-brand-navy', 'dark:bg-brand-orange', 'text-white', 'shadow-md', 'active-brand', 'hover:text-white');
+            b.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:text-brand-navy', 'dark:hover:text-white', 'hover:bg-white/80', 'dark:hover:bg-slate-700');
           }
         });
         updateUI();
@@ -410,6 +428,7 @@ const initialBrand = brands[0]; // Costagas por defecto
     if (currentQty > 1) {
       currentQty--;
       if (qtyDisplay) qtyDisplay.textContent = String(currentQty);
+      updateUI();
     }
   });
 
@@ -417,6 +436,7 @@ const initialBrand = brands[0]; // Costagas por defecto
     if (currentQty < 10) {
       currentQty++;
       if (qtyDisplay) qtyDisplay.textContent = String(currentQty);
+      updateUI();
     }
   });
 
