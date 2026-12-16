@@ -1,0 +1,1226 @@
+---
+import '../styles/global.css';
+import Logo from '../components/common/Logo.astro';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Panel Admin | Línea Gas</title>
+  </head>
+  <body class="min-h-screen bg-slate-100 text-content antialiased">
+    <!-- Vista Login -->
+    <main id="login-view" class="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-brand-navy via-[#18237a] to-[#0b103d] p-4">
+      <div class="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-brand-orange/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-brand-yellow/15 blur-3xl"></div>
+
+      <div class="relative w-full max-w-md rounded-2xl border border-white/15 bg-white p-7 sm:p-9 shadow-2xl">
+        <div class="mb-7 flex flex-col items-center text-center">
+          <Logo variant="dark" size="md" />
+          <span class="mt-3 inline-flex items-center rounded-full bg-brand-soft px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-navy">
+            Panel Admin
+          </span>
+          <p class="mt-2 text-xs text-content-muted">Gestiona precios, productos, teléfonos y publicidad</p>
+        </div>
+
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label for="login-user" class="mb-1.5 block text-xs font-bold text-brand-navy">Usuario</label>
+            <input
+              id="login-user"
+              type="text"
+              autocomplete="username"
+              placeholder="Tu usuario"
+              class="w-full rounded-btn border border-border bg-surface-soft px-3.5 py-2.5 text-sm transition focus:border-brand-orange focus:bg-white focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="login-pass" class="mb-1.5 block text-xs font-bold text-brand-navy">Contraseña</label>
+            <input
+              id="login-pass"
+              type="password"
+              autocomplete="current-password"
+              placeholder="••••••••"
+              class="w-full rounded-btn border border-border bg-surface-soft px-3.5 py-2.5 text-sm transition focus:border-brand-orange focus:bg-white focus:outline-none"
+            />
+          </div>
+          <p id="login-error" class="hidden rounded-btn bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 border border-red-200"></p>
+          <button
+            id="login-submit"
+            type="submit"
+            class="mt-2 flex w-full items-center justify-center gap-2 rounded-btn bg-gradient-to-r from-brand-orange to-brand-orange-dark py-3 text-sm font-extrabold text-white shadow-md shadow-orange-500/25 transition hover:brightness-105 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+          >
+            <span>Ingresar</span>
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </form>
+
+        <a href="/" class="mt-5 flex items-center justify-center gap-1 text-xs font-semibold text-content-muted hover:text-brand-navy transition">
+          ← Volver a la tienda
+        </a>
+      </div>
+    </main>
+
+    <!-- Dashboard Administrativo -->
+    <div id="dashboard-view" class="hidden min-h-screen pb-16">
+      <!-- Cabecera fija Navy con Logo blanco, navegación y acciones -->
+      <header class="sticky top-0 z-30 bg-gradient-to-r from-brand-navy via-[#18237a] to-[#0f1754] text-white shadow-md">
+        <div class="mx-auto flex max-w-site flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+          <div class="flex items-center gap-3">
+            <a href="#dashboard-view" class="flex items-center">
+              <Logo variant="light" size="sm" />
+            </a>
+            <span class="hidden sm:inline-block h-6 w-px bg-white/20"></span>
+            <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-white/95">Panel Admin</span>
+          </div>
+
+          <nav class="order-3 flex w-full items-center gap-1.5 overflow-x-auto pt-1 md:order-2 md:w-auto md:pt-0 text-xs font-bold">
+            <a href="#sec-marcas" class="shrink-0 rounded-full bg-white/10 px-3.5 py-1.5 text-white hover:bg-brand-orange transition">Marcas</a>
+            <a href="#sec-productos" class="shrink-0 rounded-full bg-white/10 px-3.5 py-1.5 text-white hover:bg-brand-orange transition">Productos</a>
+            <a href="#sec-telefonos" class="shrink-0 rounded-full bg-white/10 px-3.5 py-1.5 text-white hover:bg-brand-orange transition">Teléfonos</a>
+            <a href="#sec-publicidad" class="shrink-0 rounded-full bg-white/10 px-3.5 py-1.5 text-white hover:bg-brand-orange transition">Publicidad</a>
+          </nav>
+
+          <div class="order-2 flex items-center gap-2 md:order-3">
+            <a
+              href="/"
+              class="inline-flex items-center gap-1.5 rounded-btn border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-bold text-white hover:bg-white/20 transition"
+            >
+              <span>Ver tienda</span>
+              <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+            <button
+              id="logout-btn"
+              type="button"
+              class="rounded-btn bg-brand-orange px-3.5 py-1.5 text-xs font-bold text-white hover:bg-brand-orange-dark transition cursor-pointer"
+            >
+              Salir
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="mx-auto max-w-site space-y-6 px-4 pt-6 sm:px-6">
+        <!-- KPIs limpios y 100% visibles -->
+        <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          <div class="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wide text-content-muted">Marcas activas</p>
+              <p id="kpi-brands" class="mt-1 font-heading text-2xl font-black text-brand-navy">-</p>
+            </div>
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand-navy">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A2 2 0 013 12V7a4 4 0 014-4z" /></svg>
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wide text-content-muted">Productos activos</p>
+              <p id="kpi-products" class="mt-1 font-heading text-2xl font-black text-brand-navy">-</p>
+            </div>
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-brand-orange">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wide text-content-muted">En oferta</p>
+              <p id="kpi-offers" class="mt-1 font-heading text-2xl font-black text-brand-orange">-</p>
+            </div>
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wide text-content-muted">Popup publicidad</p>
+              <p id="kpi-ad" class="mt-1 font-heading text-xl font-black text-slate-400">-</p>
+            </div>
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" /></svg>
+            </span>
+          </div>
+        </div>
+
+        <div id="db-banner" class="hidden rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs font-semibold text-amber-900"></div>
+        <div id="toast" class="fixed bottom-5 right-5 z-50 hidden rounded-xl bg-brand-navy px-4 py-3 text-xs font-bold text-white shadow-xl"></div>
+
+        <!-- Modal personalizado de confirmación (reemplaza confirm() nativo) -->
+        <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-brand-navy/60 p-4 backdrop-blur-xs" role="dialog" aria-modal="true">
+          <div class="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
+            <div class="mb-4 flex items-center gap-3">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-50 text-red-600">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </span>
+              <div>
+                <h3 id="confirm-title" class="font-heading text-base font-extrabold text-brand-navy">¿Confirmar eliminación?</h3>
+                <p id="confirm-msg" class="mt-0.5 text-xs text-content-muted"></p>
+              </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button id="confirm-cancel" type="button" class="rounded-btn border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50 transition cursor-pointer">
+                Cancelar
+              </button>
+              <button id="confirm-ok" type="button" class="rounded-btn bg-red-600 px-4 py-2 text-xs font-bold text-white hover:bg-red-700 transition cursor-pointer">
+                Sí, eliminar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. MARCAS -->
+        <section id="sec-marcas" class="scroll-mt-28 md:scroll-mt-20 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
+          <div class="mb-5 flex flex-col gap-3 border-b border-slate-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex items-center gap-3">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-navy text-white">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A2 2 0 013 12V7a4 4 0 014-4z" /></svg>
+              </span>
+              <div>
+                <h2 class="font-heading text-base sm:text-lg font-extrabold text-brand-navy">Marcas de Gas</h2>
+                <p class="text-xs text-content-muted">Activa, desactiva o agrega nuevas marcas disponibles.</p>
+              </div>
+            </div>
+            <form id="brand-form" class="flex gap-2">
+              <input
+                id="brand-name"
+                type="text"
+                required
+                placeholder="Nueva marca (ej. Llamagas)"
+                class="w-full sm:w-56 rounded-btn border border-border bg-surface-soft px-3.5 py-2 text-sm focus:border-brand-orange focus:bg-white focus:outline-none"
+              />
+              <button
+                type="submit"
+                class="shrink-0 rounded-btn bg-brand-orange px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-brand-orange-dark transition cursor-pointer"
+              >
+                + Agregar
+              </button>
+            </form>
+          </div>
+
+          <div id="brands-list" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+        </section>
+
+        <!-- 2. PRODUCTOS -->
+        <section id="sec-productos" class="scroll-mt-28 md:scroll-mt-20 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
+          <div class="mb-5 flex items-center gap-3 border-b border-slate-100 pb-4">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-orange text-white">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>
+            </span>
+            <div>
+              <h2 class="font-heading text-base sm:text-lg font-extrabold text-brand-navy">Productos y Precios</h2>
+              <p class="text-xs text-content-muted">Cambia precios al instante o agrega nuevos balones y kits.</p>
+            </div>
+          </div>
+
+          <form id="product-form" class="mb-6 rounded-2xl border border-slate-200 bg-surface-soft p-4 sm:p-5">
+            <input type="hidden" id="prod-id" />
+            <div class="mb-4 flex items-center justify-between">
+              <h3 id="prod-form-title" class="text-sm font-extrabold text-brand-navy">Agregar nuevo producto</h3>
+              <button id="prod-cancel-edit" type="button" class="hidden rounded-full bg-orange-100 px-3 py-1 text-xs font-bold text-brand-orange-dark hover:bg-orange-200 cursor-pointer">
+                Cancelar edición
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+              <div>
+                <label for="prod-marca" class="mb-1 block text-xs font-bold text-brand-navy">Marca</label>
+                <select id="prod-marca" class="w-full rounded-btn border border-border bg-white px-3 py-2.5 text-sm focus:border-brand-orange focus:outline-none">
+                  <option value="">Sin marca (Genérico)</option>
+                </select>
+              </div>
+              <div>
+                <label for="prod-categoria" class="mb-1 block text-xs font-bold text-brand-navy">Categoría</label>
+                <select id="prod-categoria" required class="w-full rounded-btn border border-border bg-white px-3 py-2.5 text-sm focus:border-brand-orange focus:outline-none">
+                  <option value="balon_10kg_normal">Balón 10 kg Normal</option>
+                  <option value="balon_10kg_premium">Balón 10 kg Premium</option>
+                  <option value="balon_45kg">Balón 45 kg Industrial</option>
+                  <option value="kit">Kit</option>
+                </select>
+              </div>
+              <div>
+                <label for="prod-precio" class="mb-1 block text-xs font-bold text-brand-navy">Precio normal (S/)</label>
+                <input id="prod-precio" type="number" step="0.10" min="0" required placeholder="65.00" class="w-full rounded-btn border border-border bg-white px-3 py-2.5 text-sm font-semibold focus:border-brand-orange focus:outline-none" />
+              </div>
+              <div>
+                <label for="prod-descuento" class="mb-1 block text-xs font-bold text-brand-navy">Precio oferta (opcional)</label>
+                <input id="prod-descuento" type="number" step="0.10" min="0" placeholder="Vacío si no tiene" class="w-full rounded-btn border border-border bg-white px-3 py-2.5 text-sm font-semibold focus:border-brand-orange focus:outline-none" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="prod-file" class="mb-1 block text-xs font-bold text-brand-navy">Imagen (Máx. 2 MB)</label>
+                <input id="prod-file" type="file" accept="image/png,image/jpeg,image/webp" class="w-full rounded-btn border border-border bg-white px-2.5 py-2 text-xs file:mr-2.5 file:rounded-md file:border-0 file:bg-brand-soft file:px-3 file:py-1 file:text-xs file:font-bold file:text-brand-navy hover:file:bg-brand-orange hover:file:text-white" />
+                <p class="mt-1.5 inline-flex items-center gap-1.5 rounded-md border border-orange-200 bg-orange-50 px-2.5 py-1 text-[11px] font-bold text-brand-orange-dark">
+                  <span class="h-1.5 w-1.5 rounded-full bg-brand-orange"></span>
+                  Recomendado: 800 × 800 px
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-4 flex flex-col gap-4 border-t border-slate-200 pt-4 sm:flex-row sm:items-end sm:justify-between">
+              <div id="prod-preview-wrap" class="w-full sm:max-w-md rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs">
+                <p class="mb-2 text-[10px] font-bold uppercase tracking-wider text-content-muted">Vista previa en tienda</p>
+                <div class="flex items-center gap-3.5 sm:gap-4">
+                  <div class="flex h-24 w-24 sm:h-28 sm:w-28 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-100 bg-surface-soft p-2">
+                    <img id="prod-preview-img" src="" alt="Vista previa" class="hidden h-full w-full object-contain" />
+                    <span id="prod-preview-empty" class="text-xs text-center leading-tight text-slate-400">Sin foto</span>
+                  </div>
+                  <div class="min-w-0 flex-1 space-y-1">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span id="prod-preview-cat" class="rounded-md bg-brand-soft px-2 py-0.5 text-[11px] font-bold text-brand-navy">10 kg Normal</span>
+                      <span id="prod-preview-offer-badge" class="hidden rounded-full bg-orange-100 px-2 py-0.5 text-[10px] font-extrabold text-brand-orange-dark">OFERTA</span>
+                    </div>
+                    <p id="prod-preview-title" class="font-heading text-sm sm:text-base font-extrabold text-brand-navy leading-snug">
+                      Solgas 10 kg Normal
+                    </p>
+                    <div class="flex items-baseline gap-2">
+                      <span id="prod-preview-price" class="font-heading text-lg font-black text-brand-orange">S/ 0.00</span>
+                      <span id="prod-preview-old-price" class="hidden text-xs font-semibold text-slate-400 line-through"></span>
+                    </div>
+                    <p id="prod-preview-label" class="text-[11px] leading-snug text-content-muted">Selecciona una imagen</p>
+                  </div>
+                </div>
+              </div>
+              <button type="submit" class="w-full sm:w-auto shrink-0 rounded-btn bg-brand-navy px-6 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#19237e] transition cursor-pointer">
+                Guardar producto
+              </button>
+            </div>
+          </form>
+
+          <div id="products-list" class="space-y-3"></div>
+        </section>
+
+        <!-- 3. TELÉFONOS -->
+        <section id="sec-telefonos" class="scroll-mt-28 md:scroll-mt-20 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
+          <div class="mb-5 flex items-center gap-3 border-b border-slate-100 pb-4">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-r from-[#2563eb] to-brand-navy text-white">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+            </span>
+            <div>
+              <h2 class="font-heading text-base sm:text-lg font-extrabold text-brand-navy">Teléfonos y WhatsApp</h2>
+              <p class="text-xs text-content-muted">Actualiza el número de WhatsApp de pedidos o el teléfono fijo.</p>
+            </div>
+          </div>
+          <div id="phones-list" class="grid grid-cols-1 gap-4 md:grid-cols-2"></div>
+        </section>
+
+        <!-- 4. PUBLICIDAD -->
+        <section id="sec-publicidad" class="scroll-mt-28 md:scroll-mt-20 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
+          <div class="mb-5 flex flex-col gap-3 border-b border-slate-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex items-center gap-3">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-yellow text-white">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" /></svg>
+              </span>
+              <div>
+                <h2 class="font-heading text-base sm:text-lg font-extrabold text-brand-navy">Publicidad</h2>
+                <p class="text-xs text-content-muted">Formato recomendado: <strong class="text-brand-navy">vertical 1080 × 1350 px (Facebook)</strong> o cuadrado 1080 × 1080 px.</p>
+              </div>
+            </div>
+
+            <label class="flex w-full items-center justify-between gap-2.5 cursor-pointer select-none rounded-full bg-surface-soft px-4 py-2.5 border border-border sm:w-auto sm:justify-start sm:py-2">
+              <span class="text-xs font-bold text-brand-navy">Mostrar popup en web</span>
+              <span class="relative inline-flex items-center">
+                <input id="ad-active" type="checkbox" class="peer sr-only" />
+                <span class="h-5 w-9 rounded-full bg-slate-300 transition peer-checked:bg-brand-orange"></span>
+                <span class="absolute left-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform peer-checked:translate-x-4"></span>
+              </span>
+            </label>
+          </div>
+
+          <form id="ad-form" class="grid grid-cols-1 gap-6 md:grid-cols-2 md:items-stretch">
+            <div class="flex flex-col justify-between gap-4">
+              <div class="space-y-4">
+                <div>
+                  <label for="ad-title" class="mb-1.5 block text-xs font-bold text-brand-navy">Título del anuncio</label>
+                  <input id="ad-title" type="text" placeholder="Ej: Promo balón 10 kg diciembre" class="w-full rounded-btn border border-border bg-surface-soft px-3.5 py-2.5 text-sm focus:border-brand-orange focus:bg-white focus:outline-none" />
+                </div>
+
+                <label for="ad-file" class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-surface-soft px-4 py-10 text-center transition hover:border-brand-orange hover:bg-orange-50/40">
+                  <svg class="mb-2 h-9 w-9 text-brand-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  <span class="text-xs font-bold text-brand-navy">Haz clic para subir imagen del anuncio</span>
+                  <span class="mt-0.5 text-[11px] text-content-muted">Vertical 1080 × 1350 px o cuadrado · Máx. 2 MB (PNG, JPG, WebP)</span>
+                  <input id="ad-file" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only" />
+                </label>
+              </div>
+
+              <button type="submit" class="w-full rounded-btn bg-brand-orange px-6 py-3 text-xs sm:text-sm font-extrabold text-white shadow-xs hover:bg-brand-orange-dark transition cursor-pointer">
+                Guardar publicidad
+              </button>
+            </div>
+
+            <div class="flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-slate-100/70 p-3">
+              <p class="mb-2 text-[11px] font-bold uppercase tracking-wider text-content-muted">Vista previa del popup</p>
+              <div id="ad-preview-box" class="relative w-72 sm:w-80 overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-slate-200">
+                <button
+                  id="ad-preview-close"
+                  type="button"
+                  title="Cerrar vista previa"
+                  aria-label="Cerrar vista previa"
+                  class="absolute right-2.5 top-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/75 text-sm font-bold text-white hover:bg-black transition cursor-pointer"
+                >
+                  ✕
+                </button>
+                <img id="ad-preview" src="" alt="Vista previa de publicidad" class="hidden h-auto max-h-[420px] w-full object-contain" />
+                <div id="ad-empty" class="flex aspect-[4/5] w-full flex-col items-center justify-center bg-white p-4 text-center text-xs text-content-muted">
+                  <span class="font-bold text-brand-navy">Sin banner cargado</span>
+                  <span class="mt-1 text-[11px]">Sube una imagen (vertical u horizontal)</span>
+                </div>
+              </div>
+              <button id="ad-preview-reopen" type="button" class="hidden mt-3 rounded-full bg-brand-navy px-4 py-1.5 text-xs font-bold text-white hover:bg-[#19237e] cursor-pointer">
+                Mostrar vista previa
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      interface Marca {
+        id: number;
+        nombre: string;
+        activo: boolean;
+        orden: number;
+      }
+
+      interface Producto {
+        id: number;
+        marca_id: number | null;
+        marca_nombre?: string | null;
+        categoria: 'balon_10kg_normal' | 'balon_10kg_premium' | 'balon_45kg' | 'kit';
+        precio: number | string;
+        precio_descuento: number | string | null;
+        url_imagen: string;
+        activo: boolean;
+      }
+
+      interface Telefono {
+        id: number;
+        etiqueta: string;
+        numero: string;
+        whatsapp: boolean;
+        activo: boolean;
+      }
+
+      interface Publicidad {
+        id: number;
+        titulo: string;
+        url_imagen: string;
+        activo: boolean;
+      }
+
+      let marcas: Marca[] = [
+        { id: 1, nombre: 'Solgas', activo: true, orden: 1 },
+        { id: 2, nombre: 'Costagas', activo: true, orden: 2 },
+        { id: 3, nombre: 'Sipán Gas', activo: true, orden: 3 },
+      ];
+      let productos: Producto[] = [
+        { id: 1, marca_id: 1, marca_nombre: 'Solgas', categoria: 'balon_10kg_normal', precio: 67, precio_descuento: null, url_imagen: '/images/products/solGas.webp', activo: true },
+        { id: 2, marca_id: 2, marca_nombre: 'Costagas', categoria: 'balon_10kg_premium', precio: 68, precio_descuento: 65, url_imagen: '/images/products/costaGas.webp', activo: true },
+        { id: 3, marca_id: 2, marca_nombre: 'Costagas', categoria: 'kit', precio: 60, precio_descuento: null, url_imagen: '/images/products/valvulaPrmCosta.webp', activo: true },
+      ];
+      let telefonos: Telefono[] = [
+        { id: 1, etiqueta: 'WhatsApp', numero: '927089151', whatsapp: true, activo: true },
+        { id: 2, etiqueta: 'Teléfono Fijo', numero: '074 603053', whatsapp: false, activo: true },
+      ];
+      let publicidad: Publicidad | null = null;
+      let offlineDemo = false;
+
+      const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+      const loginView = $<HTMLElement>('login-view');
+      const dashboardView = $<HTMLElement>('dashboard-view');
+      const dbBanner = $<HTMLElement>('db-banner');
+      const toastEl = $<HTMLElement>('toast');
+
+      const CAT_LABELS: Record<Producto['categoria'], string> = {
+        balon_10kg_normal: '10 kg Normal',
+        balon_10kg_premium: '10 kg Premium',
+        balon_45kg: '45 kg Industrial',
+        kit: 'Kit',
+      };
+
+      function formatProductTitle(p: Producto): string {
+        const marca = p.marca_nombre || marcas.find((m) => m.id === p.marca_id)?.nombre || '';
+        if (p.categoria === 'kit') return marca ? `Kit ${marca}` : 'Kit';
+        const label = CAT_LABELS[p.categoria];
+        return marca ? `${marca} ${label}` : label;
+      }
+
+      const switchHtml = (attr: string, checked: boolean) => `
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" ${attr} ${checked ? 'checked' : ''} class="peer sr-only" />
+          <span class="h-5 w-9 rounded-full bg-slate-300 transition peer-checked:bg-brand-orange"></span>
+          <span class="absolute left-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform peer-checked:translate-x-4"></span>
+        </label>
+      `;
+
+      function updateKpis() {
+        const activeBrands = marcas.filter((m) => m.activo).length;
+        const activeProds = productos.filter((p) => p.activo).length;
+        const offers = productos.filter((p) => p.activo && p.precio_descuento !== null && p.precio_descuento !== '').length;
+
+        $<HTMLElement>('kpi-brands').textContent = `${activeBrands} / ${marcas.length}`;
+        $<HTMLElement>('kpi-products').textContent = String(activeProds);
+        $<HTMLElement>('kpi-offers').textContent = String(offers);
+
+        const kpiAd = $<HTMLElement>('kpi-ad');
+        if (publicidad?.activo) {
+          kpiAd.textContent = 'Activo';
+          kpiAd.className = 'mt-1 font-heading text-xl font-black text-emerald-600';
+        } else {
+          kpiAd.textContent = 'Pausado';
+          kpiAd.className = 'mt-1 font-heading text-xl font-black text-slate-400';
+        }
+      }
+
+      function showToast(msg: string, isError = false) {
+        toastEl.textContent = msg;
+        toastEl.className = `fixed bottom-5 right-5 z-50 rounded-xl px-4 py-3 text-xs font-bold text-white shadow-xl ${
+          isError ? 'bg-red-600' : 'bg-brand-navy'
+        }`;
+        setTimeout(() => toastEl.classList.add('hidden'), 2600);
+      }
+
+      function askConfirm(title: string, msg: string): Promise<boolean> {
+        return new Promise((resolve) => {
+          const modal = $<HTMLElement>('confirm-modal');
+          $<HTMLElement>('confirm-title').textContent = title;
+          $<HTMLElement>('confirm-msg').textContent = msg;
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+
+          const cleanup = (result: boolean) => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            $<HTMLButtonElement>('confirm-ok').removeEventListener('click', onOk);
+            $<HTMLButtonElement>('confirm-cancel').removeEventListener('click', onCancel);
+            modal.removeEventListener('click', onBackdrop);
+            resolve(result);
+          };
+          const onOk = () => cleanup(true);
+          const onCancel = () => cleanup(false);
+          const onBackdrop = (e: MouseEvent) => { if (e.target === modal) cleanup(false); };
+
+          $<HTMLButtonElement>('confirm-ok').addEventListener('click', onOk);
+          $<HTMLButtonElement>('confirm-cancel').addEventListener('click', onCancel);
+          modal.addEventListener('click', onBackdrop);
+        });
+      }
+
+      const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
+      const ALLOWED_IMG_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp']);
+
+      function validateClientImage(input: HTMLInputElement): File | null {
+        const file = input.files?.[0];
+        if (!file) return null;
+        if (!ALLOWED_IMG_TYPES.has(file.type)) {
+          showToast('Formato no permitido. Usa PNG, JPG o WebP', true);
+          input.value = '';
+          return null;
+        }
+        if (file.size > MAX_IMAGE_BYTES) {
+          showToast('La imagen supera el límite de 2 MB', true);
+          input.value = '';
+          return null;
+        }
+        return file;
+      }
+
+      async function api<T>(url: string, options?: RequestInit): Promise<T | null> {
+        try {
+          const isForm = options?.body instanceof FormData;
+          const res = await fetch(url, {
+            ...(isForm ? {} : { headers: { 'Content-Type': 'application/json' } }),
+            ...options,
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            if (res.status === 503) {
+              offlineDemo = true;
+              dbBanner.textContent = 'Modo vista previa: configura DATABASE_URL en .env para guardar cambios reales en MySQL.';
+              dbBanner.classList.remove('hidden');
+              return null;
+            }
+            showToast(data?.error || 'Error en la operación', true);
+            return null;
+          }
+          return data as T;
+        } catch {
+          offlineDemo = true;
+          dbBanner.textContent = 'Sin conexión al API: mostrando datos de ejemplo en memoria.';
+          dbBanner.classList.remove('hidden');
+          return null;
+        }
+      }
+
+      const loginError = $<HTMLElement>('login-error');
+      const loginSubmit = $<HTMLButtonElement>('login-submit');
+      const loginUser = $<HTMLInputElement>('login-user');
+      const loginPass = $<HTMLInputElement>('login-pass');
+      const LOCK_STORAGE_KEY = 'lg_admin_lock_until';
+      let lockTimer: number | null = null;
+
+      function applyLoginLock(untilMs: number) {
+        if (lockTimer) clearInterval(lockTimer);
+        localStorage.setItem(LOCK_STORAGE_KEY, String(untilMs));
+
+        const tick = () => {
+          const secs = Math.ceil((untilMs - Date.now()) / 1000);
+          if (secs <= 0) {
+            if (lockTimer) clearInterval(lockTimer);
+            localStorage.removeItem(LOCK_STORAGE_KEY);
+            loginUser.disabled = false;
+            loginPass.disabled = false;
+            loginSubmit.disabled = false;
+            loginError.classList.add('hidden');
+            return;
+          }
+          const min = Math.floor(secs / 60);
+          const rem = String(secs % 60).padStart(2, '0');
+          loginUser.disabled = true;
+          loginPass.disabled = true;
+          loginSubmit.disabled = true;
+          loginError.textContent = `Acceso bloqueado por seguridad. Reintenta en ${min}:${rem}`;
+          loginError.classList.remove('hidden');
+        };
+        tick();
+        lockTimer = window.setInterval(tick, 1000);
+      }
+
+      const savedLock = Number(localStorage.getItem(LOCK_STORAGE_KEY) || 0);
+      if (savedLock > Date.now()) applyLoginLock(savedLock);
+
+      $<HTMLFormElement>('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (loginSubmit.disabled) return;
+        loginError.classList.add('hidden');
+        const usuario = loginUser.value.trim();
+        const password = loginPass.value;
+
+        try {
+          const res = await fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ usuario, password }),
+          });
+          if (res.status === 503) {
+            loginView.classList.add('hidden');
+            dashboardView.classList.remove('hidden');
+            loadAll();
+            return;
+          }
+          const data = await res.json();
+          if (res.status === 429 || data?.locked) {
+            const secs = Number(data?.retryAfterSeconds || 300);
+            applyLoginLock(Date.now() + secs * 1000);
+            return;
+          }
+          if (!res.ok) {
+            loginError.textContent = data?.error || 'Credenciales incorrectas';
+            loginError.classList.remove('hidden');
+            return;
+          }
+          localStorage.removeItem(LOCK_STORAGE_KEY);
+          loginView.classList.add('hidden');
+          dashboardView.classList.remove('hidden');
+          loadAll();
+        } catch {
+          loginError.textContent = 'No se pudo conectar con el servidor';
+          loginError.classList.remove('hidden');
+        }
+      });
+
+      $<HTMLButtonElement>('logout-btn').addEventListener('click', async () => {
+        await fetch('/api/login', { method: 'DELETE' }).catch(() => {});
+        dashboardView.classList.add('hidden');
+        loginView.classList.remove('hidden');
+      });
+
+      // Si ya tiene sesión activa en cookie, abre directo el dashboard
+      fetch('/api/login')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (data?.authenticated) {
+            loginView.classList.add('hidden');
+            dashboardView.classList.remove('hidden');
+            loadAll();
+          }
+        })
+        .catch(() => {});
+
+      async function loadAll() {
+        const [m, p, t, ad] = await Promise.all([
+          api<Marca[]>('/api/marcas'),
+          api<Producto[]>('/api/productos'),
+          api<Telefono[]>('/api/telefonos'),
+          api<Publicidad | null>('/api/publicidad'),
+        ]);
+        if (m) marcas = m;
+        if (p) productos = p;
+        if (t) telefonos = t;
+        if (ad !== null) publicidad = ad;
+        renderBrands();
+        renderProducts();
+        renderPhones();
+        renderAd();
+        updateKpis();
+      }
+
+      // 1. MARCAS
+      function renderBrands() {
+        const list = $<HTMLElement>('brands-list');
+        const select = $<HTMLSelectElement>('prod-marca');
+        const currentVal = select.value;
+
+        select.innerHTML = '<option value="">Sin marca (Genérico)</option>' +
+          marcas.map((m) => `<option value="${m.id}">${m.nombre}${m.activo ? '' : ' (Inactiva)'}</option>`).join('');
+        select.value = currentVal;
+        updateProductPreviewCard();
+
+        list.innerHTML = marcas.map((m) => `
+          <div class="relative flex items-center justify-between rounded-xl border border-slate-200 bg-surface-soft px-4 py-3 transition hover:border-brand-orange/50">
+            <button
+              type="button"
+              data-brand-delete="${m.id}"
+              title="Eliminar marca"
+              aria-label="Eliminar marca ${m.nombre}"
+              class="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 bg-white text-[11px] font-bold text-slate-500 shadow-xs hover:border-red-600 hover:bg-red-600 hover:text-white transition cursor-pointer"
+            >
+              ✕
+            </button>
+            <div class="flex items-center gap-2.5">
+              <span class="h-2.5 w-2.5 rounded-full ${m.activo ? 'bg-emerald-500' : 'bg-slate-300'}"></span>
+              <span class="text-sm font-extrabold ${m.activo ? 'text-brand-navy' : 'text-content-muted line-through'}">${m.nombre}</span>
+            </div>
+            ${switchHtml(`data-brand-toggle="${m.id}"`, m.activo)}
+          </div>
+        `).join('');
+
+        list.querySelectorAll<HTMLButtonElement>('[data-brand-delete]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = Number(btn.dataset.brandDelete);
+            const brand = marcas.find((b) => b.id === id);
+            if (!brand) return;
+            if (!(await askConfirm('¿Eliminar marca?', `Se eliminará "${brand.nombre}" permanentemente.`))) return;
+            if (!offlineDemo) {
+              const res = await api<{ ok: boolean }>('/api/marcas', {
+                method: 'DELETE',
+                body: JSON.stringify({ id }),
+              });
+              if (!res) return;
+            }
+            marcas = marcas.filter((b) => b.id !== id);
+            renderBrands();
+            updateKpis();
+            showToast('Marca eliminada');
+          });
+        });
+
+        list.querySelectorAll<HTMLInputElement>('[data-brand-toggle]').forEach((chk) => {
+          chk.addEventListener('change', async () => {
+            const id = Number(chk.dataset.brandToggle);
+            const brand = marcas.find((b) => b.id === id);
+            if (!brand) return;
+            brand.activo = chk.checked;
+            if (!offlineDemo) {
+              await api('/api/marcas', { method: 'PATCH', body: JSON.stringify({ id, activo: chk.checked }) });
+            }
+            renderBrands();
+            updateKpis();
+            showToast('Marca actualizada');
+          });
+        });
+      }
+
+      $<HTMLFormElement>('brand-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = $<HTMLInputElement>('brand-name');
+        const nombre = input.value.trim().replace(/\s+/g, ' ');
+        if (!nombre) return;
+
+        if (marcas.some((m) => m.nombre.trim().toLowerCase() === nombre.toLowerCase())) {
+          showToast(`La marca "${nombre}" ya existe`, true);
+          return;
+        }
+
+        if (offlineDemo) {
+          marcas.push({ id: Date.now(), nombre, activo: true, orden: marcas.length + 1 });
+        } else {
+          const created = await api<Marca>('/api/marcas', {
+            method: 'POST',
+            body: JSON.stringify({ nombre }),
+          });
+          if (!created) return;
+          marcas.push(created);
+        }
+        input.value = '';
+        renderBrands();
+        updateKpis();
+        showToast('Marca agregada');
+      });
+
+      function previewFile(file: File, onReady: (dataUrl: string) => void) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (typeof reader.result === 'string') onReady(reader.result);
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function updateProductPreviewCard() {
+        const marcaSel = $<HTMLSelectElement>('prod-marca');
+        const marcaId = marcaSel.value ? Number(marcaSel.value) : null;
+        const marcaNombre = marcaId ? marcas.find((m) => m.id === marcaId)?.nombre ?? '' : '';
+        const categoria = $<HTMLSelectElement>('prod-categoria').value as Producto['categoria'];
+        const precio = Number($<HTMLInputElement>('prod-precio').value || 0);
+        const descRaw = $<HTMLInputElement>('prod-descuento').value;
+        const descuento = descRaw ? Number(descRaw) : null;
+
+        $<HTMLElement>('prod-preview-cat').textContent = CAT_LABELS[categoria];
+        $<HTMLElement>('prod-preview-title').textContent = formatProductTitle({
+          id: 0,
+          marca_id: marcaId,
+          marca_nombre: marcaNombre,
+          categoria,
+          precio,
+          precio_descuento: descuento,
+          url_imagen: '',
+          activo: true,
+        });
+
+        const priceEl = $<HTMLElement>('prod-preview-price');
+        const oldPriceEl = $<HTMLElement>('prod-preview-old-price');
+        const offerBadge = $<HTMLElement>('prod-preview-offer-badge');
+
+        if (descuento !== null && descuento > 0 && descuento < precio) {
+          priceEl.textContent = `S/ ${descuento.toFixed(2)}`;
+          oldPriceEl.textContent = `S/ ${precio.toFixed(2)}`;
+          oldPriceEl.classList.remove('hidden');
+          offerBadge.classList.remove('hidden');
+        } else {
+          priceEl.textContent = `S/ ${precio.toFixed(2)}`;
+          oldPriceEl.classList.add('hidden');
+          offerBadge.classList.add('hidden');
+        }
+      }
+
+      ['prod-marca', 'prod-categoria', 'prod-precio', 'prod-descuento'].forEach((id) => {
+        $(id).addEventListener('input', updateProductPreviewCard);
+        $(id).addEventListener('change', updateProductPreviewCard);
+      });
+
+      function setProductPreview(src: string, label = 'Imagen lista para subir') {
+        const img = $<HTMLImageElement>('prod-preview-img');
+        const empty = $<HTMLElement>('prod-preview-empty');
+        const txt = $<HTMLElement>('prod-preview-label');
+        if (src) {
+          img.src = src;
+          img.classList.remove('hidden');
+          empty.classList.add('hidden');
+          txt.textContent = label;
+        } else {
+          img.src = '';
+          img.classList.add('hidden');
+          empty.classList.remove('hidden');
+          txt.textContent = 'Selecciona una imagen';
+        }
+        updateProductPreviewCard();
+      }
+
+      // 2. PRODUCTOS
+      let prodTempImg = '';
+      let prodSelectedFile: File | null = null;
+      $<HTMLInputElement>('prod-file').addEventListener('change', (e) => {
+        const input = e.target as HTMLInputElement;
+        const file = validateClientImage(input);
+        if (!file) {
+          prodSelectedFile = null;
+          setProductPreview('');
+          return;
+        }
+        previewFile(file, (dataUrl) => {
+          const probe = new Image();
+          probe.onload = () => {
+            if (probe.naturalWidth < 300 || probe.naturalHeight < 300) {
+              showToast('Imagen muy pequeña (mínimo 300 × 300 px)', true);
+              input.value = '';
+              prodSelectedFile = null;
+              setProductPreview('');
+              return;
+            }
+            if (probe.naturalWidth > 2500 || probe.naturalHeight > 2500) {
+              showToast('Imagen demasiado grande (máximo 2500 × 2500 px)', true);
+              input.value = '';
+              prodSelectedFile = null;
+              setProductPreview('');
+              return;
+            }
+            prodSelectedFile = file;
+            prodTempImg = dataUrl;
+            setProductPreview(dataUrl, `${probe.naturalWidth}×${probe.naturalHeight} px · ${file.name}`);
+          };
+          probe.src = dataUrl;
+        });
+      });
+
+      function resetProductForm() {
+        $<HTMLInputElement>('prod-id').value = '';
+        $<HTMLFormElement>('product-form').reset();
+        $<HTMLElement>('prod-form-title').textContent = 'Agregar nuevo producto';
+        $<HTMLButtonElement>('prod-cancel-edit').classList.add('hidden');
+        prodTempImg = '';
+        prodSelectedFile = null;
+        setProductPreview('');
+      }
+
+      $<HTMLButtonElement>('prod-cancel-edit').addEventListener('click', resetProductForm);
+
+      function renderProducts() {
+        const list = $<HTMLElement>('products-list');
+        list.innerHTML = productos.map((p) => {
+          const marcaLabel = p.marca_nombre || marcas.find((m) => m.id === p.marca_id)?.nombre || 'Genérico';
+          const title = formatProductTitle(p);
+          const hasOffer = p.precio_descuento !== null && p.precio_descuento !== '';
+          return `
+            <div class="flex flex-col gap-3 rounded-xl border border-slate-200 bg-surface-soft/70 p-3.5 transition hover:border-brand-orange/40 lg:flex-row lg:items-center lg:justify-between">
+              <div class="flex items-center gap-3.5">
+                <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white p-1.5">
+                  <img src="${p.url_imagen || '/images/products/solGas.webp'}" alt="${title}" class="h-full w-full object-contain" />
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-sm font-extrabold text-brand-navy">${title}</span>
+                    ${hasOffer ? '<span class="rounded-full bg-orange-100 px-2 py-0.5 text-[10px] font-extrabold text-brand-orange-dark">OFERTA</span>' : ''}
+                    <span class="rounded-full px-2 py-0.5 text-[10px] font-bold ${p.activo ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-200 text-slate-600'}">${p.activo ? 'Visible' : 'Oculto'}</span>
+                  </div>
+                  <span class="mt-1 inline-block rounded-md bg-brand-soft px-2 py-0.5 text-[11px] font-bold text-brand-navy">${marcaLabel} · ${CAT_LABELS[p.categoria]}</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5 border-t border-slate-200/70 pt-2.5 lg:border-0 lg:pt-0">
+                <label class="flex items-center gap-1 rounded-btn border border-border bg-white px-2.5 py-1.5 text-[11px] font-bold text-content-muted">
+                  <span>S/</span>
+                  <input type="number" step="0.10" min="0" value="${Number(p.precio).toFixed(2)}" data-prod-price="${p.id}" class="w-16 bg-transparent text-xs font-extrabold text-brand-navy focus:outline-none" />
+                </label>
+                <label class="flex items-center gap-1 rounded-btn border border-border bg-white px-2.5 py-1.5 text-[11px] font-bold text-content-muted">
+                  <span>Oferta</span>
+                  <input type="number" step="0.10" min="0" placeholder="-" value="${p.precio_descuento ?? ''}" data-prod-disc="${p.id}" class="w-16 bg-transparent text-xs font-extrabold text-brand-orange-dark focus:outline-none" />
+                </label>
+                <div class="flex items-center gap-1.5 px-1">
+                  ${switchHtml(`data-prod-active="${p.id}"`, p.activo)}
+                </div>
+                <button type="button" data-prod-save="${p.id}" class="rounded-btn bg-brand-orange px-3.5 py-1.5 text-xs font-bold text-white hover:bg-brand-orange-dark transition cursor-pointer">
+                  Guardar
+                </button>
+                <button type="button" data-prod-edit="${p.id}" title="Editar producto" aria-label="Editar producto" class="flex h-8 w-8 items-center justify-center rounded-btn border border-slate-200 bg-white text-brand-navy hover:bg-brand-navy hover:text-white transition cursor-pointer">
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                  </svg>
+                </button>
+                <button type="button" data-prod-delete="${p.id}" title="Eliminar producto" aria-label="Eliminar producto" class="flex h-8 w-8 items-center justify-center rounded-btn border border-red-200 bg-red-50 text-red-600 hover:bg-red-600 hover:text-white transition cursor-pointer">
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        list.querySelectorAll<HTMLButtonElement>('[data-prod-save]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = Number(btn.dataset.prodSave);
+            const precio = Number(list.querySelector<HTMLInputElement>(`[data-prod-price="${id}"]`)?.value);
+            const discRaw = list.querySelector<HTMLInputElement>(`[data-prod-disc="${id}"]`)?.value ?? '';
+            const precio_descuento = discRaw === '' ? null : Number(discRaw);
+            const activo = Boolean(list.querySelector<HTMLInputElement>(`[data-prod-active="${id}"]`)?.checked);
+
+            if (precio_descuento !== null && precio_descuento >= precio) {
+              showToast('La oferta debe ser menor al precio normal', true);
+              return;
+            }
+
+            const prod = productos.find((item) => item.id === id);
+            if (!prod) return;
+            prod.precio = precio;
+            prod.precio_descuento = precio_descuento;
+            prod.activo = activo;
+
+            if (!offlineDemo) {
+              await api('/api/productos', {
+                method: 'PATCH',
+                body: JSON.stringify({ id, precio, precio_descuento, activo }),
+              });
+            }
+            renderProducts();
+            updateKpis();
+            showToast('Precio actualizado');
+          });
+        });
+
+        list.querySelectorAll<HTMLButtonElement>('[data-prod-edit]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = Number(btn.dataset.prodEdit);
+            const p = productos.find((item) => item.id === id);
+            if (!p) return;
+            $<HTMLInputElement>('prod-id').value = String(p.id);
+            $<HTMLSelectElement>('prod-marca').value = p.marca_id ? String(p.marca_id) : '';
+            $<HTMLSelectElement>('prod-categoria').value = p.categoria;
+            $<HTMLInputElement>('prod-precio').value = String(p.precio);
+            $<HTMLInputElement>('prod-descuento').value = p.precio_descuento ? String(p.precio_descuento) : '';
+            $<HTMLElement>('prod-form-title').textContent = `Editando: ${formatProductTitle(p)}`;
+            $<HTMLButtonElement>('prod-cancel-edit').classList.remove('hidden');
+            setProductPreview(p.url_imagen || '', 'Imagen actual (elige otra si deseas cambiarla)');
+            $<HTMLElement>('sec-productos').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+
+        list.querySelectorAll<HTMLButtonElement>('[data-prod-delete]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = Number(btn.dataset.prodDelete);
+            const p = productos.find((item) => item.id === id);
+            if (!p) return;
+            if (!(await askConfirm('¿Eliminar producto?', `Se eliminará "${formatProductTitle(p)}" de la tienda.`))) return;
+
+            if (!offlineDemo) {
+              const res = await api<{ ok: boolean }>('/api/productos', {
+                method: 'DELETE',
+                body: JSON.stringify({ id }),
+              });
+              if (!res) return;
+            }
+            productos = productos.filter((item) => item.id !== id);
+            renderProducts();
+            updateKpis();
+            showToast('Producto eliminado');
+          });
+        });
+      }
+
+      $<HTMLFormElement>('product-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const idRaw = $<HTMLInputElement>('prod-id').value;
+        const marcaRaw = $<HTMLSelectElement>('prod-marca').value;
+        const marcaId = marcaRaw ? Number(marcaRaw) : null;
+        const marcaNombre = marcaId ? marcas.find((m) => m.id === marcaId)?.nombre ?? '' : '';
+        const categoria = $<HTMLSelectElement>('prod-categoria').value as Producto['categoria'];
+
+        const precio = Number($<HTMLInputElement>('prod-precio').value);
+        const descRaw = $<HTMLInputElement>('prod-descuento').value;
+        const precioDescuento = descRaw ? Number(descRaw) : null;
+
+        if (precioDescuento !== null && precioDescuento >= precio) {
+          showToast('El precio oferta debe ser menor al precio normal', true);
+          return;
+        }
+        if (!idRaw && !prodSelectedFile && !offlineDemo) {
+          showToast('Selecciona una imagen (máx. 2 MB)', true);
+          return;
+        }
+
+        if (offlineDemo) {
+          const payload = {
+            id: idRaw ? Number(idRaw) : undefined,
+            marca_id: marcaId,
+            marca_nombre: marcaNombre || null,
+            categoria,
+            precio,
+            precio_descuento: precioDescuento,
+            url_imagen: prodTempImg || (idRaw ? productos.find((p) => p.id === Number(idRaw))?.url_imagen ?? '' : ''),
+          };
+          if (payload.id) {
+            const idx = productos.findIndex((p) => p.id === payload.id);
+            if (idx >= 0) productos[idx] = { ...productos[idx], ...payload };
+          } else {
+            productos.push({ id: Date.now(), ...payload, activo: true });
+          }
+        } else {
+          const form = new FormData();
+          if (idRaw) form.append('id', idRaw);
+          form.append('marca_id', marcaRaw || '');
+          form.append('categoria', categoria);
+          form.append('precio', String(precio));
+          form.append('precio_descuento', descRaw);
+          if (prodSelectedFile) form.append('imagen', prodSelectedFile);
+
+          const saved = await api<Producto>('/api/productos', {
+            method: idRaw ? 'PATCH' : 'POST',
+            body: form,
+          });
+          if (!saved) return;
+          await loadAll();
+          resetProductForm();
+          showToast('Producto guardado');
+          return;
+        }
+
+        resetProductForm();
+        renderProducts();
+        updateKpis();
+        showToast('Producto guardado');
+      });
+
+      // 3. TELÉFONOS (usando los mismos íconos circulares de FloatingContact.astro)
+      function renderPhones() {
+        const list = $<HTMLElement>('phones-list');
+        list.innerHTML = telefonos.map((t) => {
+          const iconHtml = t.whatsapp
+            ? `<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-[#32cf1b] via-[#28ba13] to-[#1da50c] text-white shadow-sm ring-2 ring-emerald-100">
+                <img src="/images/whatsapp.svg" alt="WhatsApp" class="h-6 w-6 object-contain" />
+               </div>`
+            : `<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-[#2563eb] via-[#1d4ed8] to-[#11185C] text-white shadow-sm ring-2 ring-blue-100">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+               </div>`;
+          const title = t.whatsapp ? 'WhatsApp' : t.etiqueta;
+          const subtitle = t.whatsapp ? 'Pedidos directos (wa.me)' : 'Llamada directa (tel:)';
+
+          return `
+            <div class="flex flex-col gap-3 rounded-xl border border-slate-200 bg-surface-soft p-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  ${iconHtml}
+                  <div>
+                    <div class="text-sm font-extrabold text-brand-navy">${title}</div>
+                    <div class="text-[11px] text-content-muted">${subtitle}</div>
+                  </div>
+                </div>
+                ${switchHtml(`data-phone-active="${t.id}"`, t.activo)}
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="text" value="${t.numero}" data-phone-num="${t.id}" class="w-full rounded-btn border border-border bg-white px-3 py-2 text-sm font-bold text-brand-navy focus:border-brand-orange focus:outline-none" />
+                <button type="button" data-phone-save="${t.id}" class="shrink-0 rounded-btn ${t.whatsapp ? 'bg-[#28ba13] hover:bg-[#1da50c]' : 'bg-brand-navy hover:bg-[#19237e]'} px-4 py-2 text-xs font-bold text-white transition cursor-pointer">
+                  Guardar
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        list.querySelectorAll<HTMLButtonElement>('[data-phone-save]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = Number(btn.dataset.phoneSave);
+            const numero = list.querySelector<HTMLInputElement>(`[data-phone-num="${id}"]`)?.value.trim() ?? '';
+            const activo = Boolean(list.querySelector<HTMLInputElement>(`[data-phone-active="${id}"]`)?.checked);
+            if (!numero) {
+              showToast('Ingresa un número válido', true);
+              return;
+            }
+            const phone = telefonos.find((p) => p.id === id);
+            if (phone) {
+              phone.numero = numero;
+              phone.activo = activo;
+            }
+            if (!offlineDemo) {
+              await api('/api/telefonos', { method: 'PATCH', body: JSON.stringify({ id, numero, activo }) });
+            }
+            showToast('Teléfono actualizado');
+          });
+        });
+      }
+
+      // 4. PUBLICIDAD
+      let adTempImg = '';
+      let adSelectedFile: File | null = null;
+      function renderAd() {
+        const preview = $<HTMLImageElement>('ad-preview');
+        const empty = $<HTMLElement>('ad-empty');
+        const title = $<HTMLInputElement>('ad-title');
+        const active = $<HTMLInputElement>('ad-active');
+
+        if (publicidad) {
+          title.value = publicidad.titulo || '';
+          active.checked = Boolean(publicidad.activo);
+          const img = adTempImg || publicidad.url_imagen;
+          if (img) {
+            preview.src = img;
+            preview.classList.remove('hidden');
+            empty.classList.add('hidden');
+          }
+        }
+      }
+
+      $<HTMLButtonElement>('ad-preview-close').addEventListener('click', () => {
+        $<HTMLElement>('ad-preview-box').classList.add('hidden');
+        $<HTMLButtonElement>('ad-preview-reopen').classList.remove('hidden');
+      });
+
+      $<HTMLButtonElement>('ad-preview-reopen').addEventListener('click', () => {
+        $<HTMLElement>('ad-preview-box').classList.remove('hidden');
+        $<HTMLButtonElement>('ad-preview-reopen').classList.add('hidden');
+      });
+
+      $<HTMLInputElement>('ad-file').addEventListener('change', (e) => {
+        const file = validateClientImage(e.target as HTMLInputElement);
+        if (!file) {
+          adSelectedFile = null;
+          return;
+        }
+        adSelectedFile = file;
+        previewFile(file, (dataUrl) => {
+          adTempImg = dataUrl;
+          $<HTMLImageElement>('ad-preview').src = dataUrl;
+          $<HTMLImageElement>('ad-preview').classList.remove('hidden');
+          $<HTMLElement>('ad-empty').classList.add('hidden');
+        });
+      });
+
+      $<HTMLInputElement>('ad-active').addEventListener('change', async (e) => {
+        const activo = (e.target as HTMLInputElement).checked;
+        if (publicidad) {
+          publicidad.activo = activo;
+          if (!offlineDemo) {
+            await api('/api/publicidad', { method: 'PATCH', body: JSON.stringify({ id: publicidad.id, activo }) });
+          }
+          updateKpis();
+          showToast(activo ? 'Publicidad activada' : 'Publicidad desactivada');
+        }
+      });
+
+      $<HTMLFormElement>('ad-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const titulo = $<HTMLInputElement>('ad-title').value.trim();
+        const activo = $<HTMLInputElement>('ad-active').checked;
+        const url_imagen = adTempImg || publicidad?.url_imagen || '';
+        if (!url_imagen && !adSelectedFile) {
+          showToast('Selecciona una imagen para el banner (máx. 2 MB)', true);
+          return;
+        }
+
+        if (offlineDemo) {
+          publicidad = { id: publicidad?.id ?? 1, titulo, url_imagen, activo };
+        } else {
+          const form = new FormData();
+          if (publicidad?.id) form.append('id', String(publicidad.id));
+          form.append('titulo', titulo);
+          form.append('activo', String(activo));
+          if (adSelectedFile) form.append('imagen', adSelectedFile);
+
+          const saved = await api<Publicidad>('/api/publicidad', {
+            method: publicidad?.id ? 'PATCH' : 'POST',
+            body: form,
+          });
+          if (!saved) return;
+          publicidad = saved;
+          adSelectedFile = null;
+          adTempImg = '';
+          renderAd();
+        }
+        updateKpis();
+        showToast('Publicidad guardada');
+      });
+    </script>
+  </body>
+</html>

@@ -1,9 +1,23 @@
 ---
 import WhatsAppIcon from '../common/WhatsAppIcon.astro';
-import { site } from '../../data/site';
+import { site, type GasBrand } from '../../data/site';
 
-const { brands, contact } = site;
-const initialBrand = brands[0]; // Costagas por defecto
+interface Props {
+  whatsappNumber?: string;
+  phoneNumber?: string;
+  brands?: GasBrand[];
+}
+
+const {
+  whatsappNumber = site.contact.whatsappNumber,
+  phoneNumber = site.contact.phoneNumber,
+  brands = site.brands,
+} = Astro.props;
+
+const contact = { ...site.contact, whatsappNumber, phoneNumber };
+const initialBrand = brands[0];
+const initialProduct = initialBrand.products.regular ?? initialBrand.products.premium ?? initialBrand.products.industrial45!;
+const cleanTel = phoneNumber.replace(/[^\d+]/g, '');
 ---
 
 <section id="inicio" class="relative overflow-hidden pt-8 pb-14 lg:pt-14 lg:pb-20 bg-gradient-to-b from-white via-slate-50/60 to-white dark:from-slate-950 dark:via-slate-900/60 dark:to-slate-950">
@@ -32,7 +46,7 @@ const initialBrand = brands[0]; // Costagas por defecto
         <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
           <!-- Botón Central Telefónica -->
           <a
-            href="tel:074603053"
+            href={`tel:${cleanTel}`}
             class="inline-flex items-center gap-2 rounded-xl bg-brand-navy hover:bg-slate-900 dark:bg-slate-800 dark:hover:bg-slate-700 text-white px-4 py-2.5 text-[13.5px] sm:text-[15.5px] font-bold shadow-md shadow-brand-navy/10 transition active:scale-95 cursor-pointer"
             title="Llamar a central telefónica"
           >
@@ -148,10 +162,10 @@ const initialBrand = brands[0]; // Costagas por defecto
 
                 <div class="flex items-baseline justify-between gap-2 flex-wrap">
                   <p id="hero-product-title" class="font-heading text-sm sm:text-base font-extrabold text-brand-navy dark:text-white leading-snug">
-                    {initialBrand.products.regular.name}
+                    {initialProduct.name}
                   </p>
                   <span id="hero-product-price" class="font-heading text-lg sm:text-xl font-black text-brand-orange-dark dark:text-brand-orange whitespace-nowrap">
-                    S/ {initialBrand.products.regular.price.toFixed(2)}
+                    S/ {initialProduct.price.toFixed(2)}
                   </span>
                 </div>
 
@@ -246,7 +260,7 @@ const initialBrand = brands[0]; // Costagas por defecto
                 class="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#2ee020] via-[#25c818] to-[#1ea812] py-3.5 px-4 sm:px-5 text-center text-[13px] sm:text-base font-extrabold text-white shadow-lg shadow-emerald-900/15 hover:brightness-105 active:scale-95 transition-all cursor-pointer"
               >
                 <WhatsAppIcon className="h-5 w-5 shrink-0" size={22} />
-                <span id="hero-submit-order-text">Pedir Delivery por WhatsApp · <span class="whitespace-nowrap">S/ {initialBrand.products.regular.price.toFixed(2)}</span></span>
+                <span id="hero-submit-order-text">Pedir Delivery por WhatsApp · <span class="whitespace-nowrap">S/ {initialProduct.price.toFixed(2)}</span></span>
               </button>
             </div>
 
@@ -283,40 +297,48 @@ const initialBrand = brands[0]; // Costagas por defecto
   const orderButton = document.getElementById('hero-submit-order');
 
   function updateUI() {
-    // Si la marca no tiene 45kg y estaba seleccionado industrial45, regresar a regular
-    if (currentTier === 'industrial45' && !currentBrand.has45kg) {
-      currentTier = 'regular';
+    const hasRegular = Boolean(currentBrand.products.regular);
+    const hasPremium = Boolean(currentBrand.products.premium);
+    const has45 = Boolean(currentBrand.has45kg && currentBrand.products.industrial45);
+
+    if (currentTier === 'regular' && !hasRegular) {
+      currentTier = hasPremium ? 'premium' : 'industrial45';
+    } else if (currentTier === 'premium' && !hasPremium) {
+      currentTier = hasRegular ? 'regular' : 'industrial45';
+    } else if (currentTier === 'industrial45' && !has45) {
+      currentTier = hasRegular ? 'regular' : 'premium';
     }
 
     const is45 = currentTier === 'industrial45';
     const isPremium = currentTier === 'premium';
     const isRegular = currentTier === 'regular';
 
-    // Mostrar el botón 45 kg solo si la marca lo tiene (Costagas y Solgas). Ocultarlo en Sipán Gas
-    if (tier45Btn) {
-      if (currentBrand.has45kg) {
-        tier45Btn.classList.remove('hidden');
-      } else {
-        tier45Btn.classList.add('hidden');
-      }
+    if (tierRegularBtn) {
+      tierRegularBtn.style.display = hasRegular ? '' : 'none';
+      tierRegularBtn.style.gridColumn = hasRegular && !hasPremium ? '1 / -1' : '';
     }
+    if (tierPremiumBtn) {
+      tierPremiumBtn.style.display = hasPremium ? '' : 'none';
+      tierPremiumBtn.style.gridColumn = hasPremium && !hasRegular ? '1 / -1' : '';
+    }
+    if (tier45Btn) tier45Btn.style.display = has45 ? '' : 'none';
 
     // 1. Título, Precio y Producto
     let currentProductName = '';
     let currentProductImage = currentBrand.image;
-    let currentProductPrice = currentBrand.products.regular.price;
+    let currentProductPrice = 0;
 
     if (is45 && currentBrand.products.industrial45) {
       currentProductName = currentBrand.products.industrial45.name;
-      currentProductImage = currentBrand.image45 || currentBrand.products.industrial45.image;
+      currentProductImage = currentBrand.products.industrial45.image || currentBrand.image45 || currentBrand.image;
       currentProductPrice = currentBrand.products.industrial45.price;
-    } else if (isPremium) {
+    } else if (isPremium && currentBrand.products.premium) {
       currentProductName = currentBrand.products.premium.name;
-      currentProductImage = currentBrand.image;
+      currentProductImage = currentBrand.products.premium.image || currentBrand.image;
       currentProductPrice = currentBrand.products.premium.price;
-    } else {
+    } else if (currentBrand.products.regular) {
       currentProductName = currentBrand.products.regular.name;
-      currentProductImage = currentBrand.image;
+      currentProductImage = currentBrand.products.regular.image || currentBrand.image;
       currentProductPrice = currentBrand.products.regular.price;
     }
 
@@ -474,4 +496,6 @@ const initialBrand = brands[0]; // Costagas por defecto
       }));
     }
   });
+
+  updateUI();
 </script>

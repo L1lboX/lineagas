@@ -1,7 +1,17 @@
 ---
 import Logo from '../common/Logo.astro';
 import WhatsAppIcon from '../common/WhatsAppIcon.astro';
-import { site, getWhatsAppUrl, getPhoneTel } from '../../data/site';
+import { site } from '../../data/site';
+
+interface Props {
+  whatsappNumber?: string;
+  phoneNumber?: string;
+}
+
+const {
+  whatsappNumber = site.contact.whatsappNumber,
+  phoneNumber = site.contact.phoneNumber,
+} = Astro.props;
 
 const navLinks = [
   { 
@@ -36,8 +46,13 @@ const navLinks = [
   },
 ];
 
-const headerWhatsAppUrl = getWhatsAppUrl(`Hola ${site.brand}, deseo pedir gas.`);
-const phoneTel = getPhoneTel();
+const cleanWa = whatsappNumber.replace(/\D/g, '');
+const waWithCode = cleanWa.startsWith('51') ? cleanWa : `51${cleanWa}`;
+const headerWhatsAppUrl = cleanWa
+  ? `https://wa.me/${waWithCode}?text=${encodeURIComponent(`Hola ${site.brand}, deseo pedir gas.`)}`
+  : null;
+const cleanTel = phoneNumber.replace(/[^\d+]/g, '');
+const phoneTel = cleanTel ? `tel:${cleanTel}` : null;
 ---
 
 <!-- Cabecera Principal Fija Unificada y Moderna -->
@@ -98,7 +113,7 @@ const phoneTel = getPhoneTel();
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
           </svg>
           <span class="text-slate-500 dark:text-slate-400 font-medium">Central:</span>
-          <span class="text-brand-navy dark:text-white">{site.contact.phoneNumber}</span>
+          <span class="text-brand-navy dark:text-white">{phoneNumber}</span>
         </a>
       )}
 

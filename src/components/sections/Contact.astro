@@ -1,11 +1,26 @@
 ---
 import WhatsAppIcon from '../common/WhatsAppIcon.astro';
 import ChiclayoMap from '../ui/ChiclayoMap.astro';
-import { site, getWhatsAppUrl, getPhoneTel } from '../../data/site';
+import { site } from '../../data/site';
 
-const { contact } = site;
-const whatsappUrl = getWhatsAppUrl(`Hola ${site.brand}, deseo consultar si tienen cobertura en mi zona para un pedido de gas.`);
-const phoneTel = getPhoneTel();
+interface Props {
+  whatsappNumber?: string;
+  phoneNumber?: string;
+}
+
+const {
+  whatsappNumber = site.contact.whatsappNumber,
+  phoneNumber = site.contact.phoneNumber,
+} = Astro.props;
+
+const contact = { ...site.contact, whatsappNumber, phoneNumber };
+const cleanWa = whatsappNumber.replace(/\D/g, '');
+const waWithCode = cleanWa.startsWith('51') ? cleanWa : `51${cleanWa}`;
+const whatsappUrl = cleanWa
+  ? `https://wa.me/${waWithCode}?text=${encodeURIComponent(`Hola ${site.brand}, deseo consultar si tienen cobertura en mi zona para un pedido de gas.`)}`
+  : null;
+const cleanTel = phoneNumber.replace(/[^\d+]/g, '');
+const phoneTel = cleanTel ? `tel:${cleanTel}` : null;
 ---
 
 <section id="contacto" class="scroll-mt-28 py-14 sm:py-16 lg:py-20 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">

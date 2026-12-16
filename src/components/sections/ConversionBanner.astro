@@ -1,9 +1,18 @@
 ---
 import WhatsAppIcon from '../common/WhatsAppIcon.astro';
-import { site, getWhatsAppUrl } from '../../data/site';
+import { site } from '../../data/site';
 
+interface Props {
+  whatsappNumber?: string;
+}
+
+const { whatsappNumber = site.contact.whatsappNumber } = Astro.props;
+const cleanWa = whatsappNumber.replace(/\D/g, '');
+const waWithCode = cleanWa.startsWith('51') ? cleanWa : `51${cleanWa}`;
 const bannerMsg = `Hola ${site.brand}, deseo consultar por pedidos para mi hogar o cotizaciones al por mayor para mi negocio.`;
-const bannerWhatsAppUrl = getWhatsAppUrl(bannerMsg);
+const bannerWhatsAppUrl = cleanWa
+  ? `https://wa.me/${waWithCode}?text=${encodeURIComponent(bannerMsg)}`
+  : null;
 ---
 
 <section class="relative overflow-hidden bg-brand-navy py-12 px-4 sm:px-6 lg:px-8 text-white">

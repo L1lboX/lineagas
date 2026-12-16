@@ -1,11 +1,22 @@
 ---
 import WhatsAppIcon from '../common/WhatsAppIcon.astro';
 import { site } from '../../data/site';
+import type { StoreShowcase } from '../../lib/storefront';
 
-const { contact } = site;
-const cleanPhone = contact.whatsappNumber.replace(/\D/g, '');
+interface Props {
+  whatsappNumber?: string;
+  showcases?: StoreShowcase[];
+}
 
-const showcases = [
+const {
+  whatsappNumber = site.contact.whatsappNumber,
+  showcases: dbShowcases = [],
+} = Astro.props;
+
+const cleanWa = whatsappNumber.replace(/\D/g, '');
+const cleanPhone = cleanWa.startsWith('51') ? cleanWa : `51${cleanWa}`;
+
+const defaultShowcases: StoreShowcase[] = [
   {
     id: '10',
     title: 'Balones de 10 kg',
@@ -87,6 +98,8 @@ const showcases = [
     ],
   },
 ];
+
+const showcases = dbShowcases.length > 0 ? dbShowcases : defaultShowcases;
 ---
 
 <section id="productos" class="scroll-mt-28 py-14 sm:py-20 lg:py-24 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">

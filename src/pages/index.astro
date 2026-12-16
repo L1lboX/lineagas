@@ -6,20 +6,39 @@ import Contact from '../components/sections/Contact.astro';
 import ConversionBanner from '../components/sections/ConversionBanner.astro';
 import Faq from '../components/sections/Faq.astro';
 import About from '../components/sections/About.astro';
+import { getStoreData } from '../lib/storefront';
+
+export const prerender = false;
+
+const store = await getStoreData();
 ---
 
-<MainLayout>
+<MainLayout
+  whatsappNumber={store.whatsappNumber}
+  phoneNumber={store.phoneNumber}
+  publicidad={store.publicidad}
+>
   <!-- 1. Hero Principal (Configurador y Atención Inmediata) -->
-  <Hero />
+  <Hero
+    whatsappNumber={store.whatsappNumber}
+    phoneNumber={store.phoneNumber}
+    brands={store.brands}
+  />
 
   <!-- 2. Catálogo de Impacto (Tarjetas 10kg, 45kg y Kits) -->
-  <Products />
+  <Products
+    whatsappNumber={store.whatsappNumber}
+    showcases={store.showcases}
+  />
 
   <!-- 3. Contacto, Cobertura en Chiclayo y Canales Directos (Flujo de Conversión Inmediato) -->
-  <Contact />
+  <Contact
+    whatsappNumber={store.whatsappNumber}
+    phoneNumber={store.phoneNumber}
+  />
 
   <!-- 4. Banda de Conversión Intermedia (Hogares y Negocios al por Mayor) -->
-  <ConversionBanner />
+  <ConversionBanner whatsappNumber={store.whatsappNumber} />
 
   <!-- 5. Preguntas Frecuentes (Acordeón exclusivo) -->
   <Faq />

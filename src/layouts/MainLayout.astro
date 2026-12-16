@@ -4,6 +4,7 @@ import Footer from '../components/layout/Footer.astro';
 import DemoModal from '../components/ui/DemoModal.astro';
 import FloatingContact from '../components/ui/FloatingContact.astro';
 import { site } from '../data/site';
+import type { StorePublicidad } from '../lib/storefront';
 import chiclayoDistricts from '../data/chiclayo_districts.json';
 import '../styles/global.css';
 
@@ -13,6 +14,9 @@ interface Props {
   image?: string;
   robots?: string;
   canonical?: string;
+  whatsappNumber?: string;
+  phoneNumber?: string;
+  publicidad?: StorePublicidad | null;
 }
 
 const {
@@ -21,6 +25,9 @@ const {
   image = site.seo.ogImage,
   robots = "index, follow",
   canonical,
+  whatsappNumber = site.contact.whatsappNumber,
+  phoneNumber = site.contact.phoneNumber,
+  publicidad = null,
 } = Astro.props;
 
 // Construcción de URLs dinámicas para Canonical, Open Graph y Schemas
@@ -198,7 +205,7 @@ const structuredData = {
   </head>
   <body class="min-h-screen flex flex-col bg-white dark:bg-slate-950 text-content dark:text-slate-100 antialiased overflow-x-hidden transition-colors duration-200">
     <!-- Header Fijo / Sticky -->
-    <Header />
+    <Header whatsappNumber={whatsappNumber} phoneNumber={phoneNumber} />
 
     <!-- Contenido Principal -->
     <main id="main-content" class="flex-grow">
@@ -209,7 +216,48 @@ const structuredData = {
     <Footer />
 
     <!-- Botones Flotantes y Modal Accesible -->
-    <FloatingContact />
+    <FloatingContact whatsappNumber={whatsappNumber} phoneNumber={phoneNumber} />
     <DemoModal />
+
+    {publicidad && (
+      <div
+        id="promo-popup"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
+        role="dialog"
+        aria-modal="true"
+        aria-label={publicidad.titulo}
+      >
+        <div class="relative w-full max-w-lg overflow-hidden rounded-2xl bg-black/20 shadow-2xl">
+          <button
+            id="promo-popup-close"
+            type="button"
+            aria-label="Cerrar publicidad"
+            class="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/75 text-base font-bold text-white shadow hover:bg-black transition cursor-pointer"
+          >
+            ✕
+          </button>
+          <img
+            src={publicidad.imgUrl}
+            alt={publicidad.titulo}
+            class="block h-auto max-h-[82vh] w-full object-contain"
+          />
+        </div>
+      </div>
+      <script is:inline>
+        (() => {
+          const modal = document.getElementById('promo-popup');
+          const closeBtn = document.getElementById('promo-popup-close');
+          if (!modal) return;
+          const close = () => modal.remove();
+          closeBtn?.addEventListener('click', close);
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) close();
+          });
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') close();
+          }, { once: true });
+        })();
+      </script>
+    )}
   </body>
 </html>
