@@ -3,7 +3,11 @@ import { json } from './db';
 
 const COOKIE_NAME = 'lg_admin';
 // shortcut: secreto de respaldo solo para dev local; definir SESSION_SECRET en .env en producción
-const SECRET = import.meta.env.SESSION_SECRET ?? process.env.SESSION_SECRET ?? 'lineagas-dev-secret';
+const SECRET = process.env.SESSION_SECRET;
+
+if (!SECRET || SECRET.length < 32) {
+  throw new Error('SESSION_SECRET no configurado o inseguro');
+}
 
 export function verifyPassword(password: string, storedHash: string): boolean {
   const [salt, expectedHex] = storedHash.split(':');

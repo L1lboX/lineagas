@@ -1,6 +1,6 @@
 import mysql, { type Pool } from 'mysql2/promise';
 
-const connectionString = import.meta.env.DATABASE_URL ?? process.env.DATABASE_URL;
+const connectionString = process.env.DATABASE_URL;
 
 // shortcut: pool global en memoria; en serverless conviene limitar conexiones o usar un proxy MySQL
 export const pool: Pool | null = connectionString
@@ -24,7 +24,8 @@ export function json(data: unknown, status = 200): Response {
 export function dbError(err: unknown): Response {
   const message = err instanceof Error ? err.message : 'Error de base de datos';
   const status = message.includes('DATABASE_URL') ? 503 : 500;
-  return json({ error: message }, status);
+  console.error('[Database]', message);
+  return json({ error: 'Error interno del servidor' }, status);
 }
 
 export const MAX_IMAGE_BYTES = 2 * 1024 * 1024; // 2 MB máximo por imagen
