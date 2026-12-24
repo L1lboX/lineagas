@@ -100,6 +100,9 @@ const defaultShowcases: StoreShowcase[] = [
 ];
 
 const showcases = dbShowcases.length > 0 ? dbShowcases : defaultShowcases;
+const showcaseIds = showcases.map((s) => s.id);
+const isBrandOfferActive = (b: StoreShowcase['brands'][number]) =>
+  Boolean(b.hasOffer && b.originalPrice && (!b.offerEndsAt || new Date(b.offerEndsAt).getTime() > Date.now()));
 ---
 
 <section id="productos" class="scroll-mt-28 py-14 sm:py-20 lg:py-24 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
@@ -144,16 +147,50 @@ const showcases = dbShowcases.length > 0 ? dbShowcases : defaultShowcases;
 
             <!-- Contenido Plano: Título, Precio, Selectores de Marca y Botón Verde WhatsApp -->
             <div class="md:col-span-7 lg:col-span-6 space-y-5 sm:space-y-6 text-center md:text-left flex flex-col items-center md:items-start">
-              <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
-                <h3 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-navy dark:text-white">
-                  {item.title}
-                </h3>
-                <span
-                  id={`showcase-price-${item.id}`}
-                  class="inline-flex items-center rounded-full bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/60 px-3.5 py-1 font-heading text-base sm:text-lg font-black text-brand-orange-dark dark:text-brand-orange"
+              <div class="flex flex-col items-center md:items-start gap-2">
+                <div
+                  id={`showcase-offer-bar-${item.id}`}
+                  class={`${isBrandOfferActive(item.brands[0]) ? '' : 'hidden'} inline-flex flex-wrap items-center justify-center md:justify-start gap-2.5`}
                 >
-                  {item.brands[0].price}
-                </span>
+                  <span class="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-red-600 to-brand-orange px-3.5 py-1 text-xs sm:text-sm font-black uppercase tracking-wider text-white shadow-sm">
+                    <span class="h-2 w-2 rounded-full bg-white animate-pulse"></span>
+                    Oferta
+                  </span>
+                  <span
+                    id={`showcase-countdown-${item.id}`}
+                    class="hidden inline-flex items-center gap-1 text-sm sm:text-base font-extrabold text-red-600 dark:text-red-400 tabular-nums"
+                  ></span>
+                </div>
+                <div class="flex flex-wrap items-baseline justify-center md:justify-start gap-x-3 gap-y-1">
+                  <h3 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-navy dark:text-white">
+                    {item.title}
+                  </h3>
+                  <div
+                    id={`showcase-price-wrap-${item.id}`}
+                    class={`inline-flex items-start gap-1.5 ${
+                      isBrandOfferActive(item.brands[0])
+                        ? ''
+                        : 'rounded-full px-3.5 py-1 border bg-orange-50 dark:bg-orange-950/50 border-orange-200 dark:border-orange-800/60'
+                    }`}
+                  >
+                    <span
+                      id={`showcase-price-${item.id}`}
+                      class={`font-heading font-black whitespace-nowrap leading-none ${
+                        isBrandOfferActive(item.brands[0])
+                          ? 'text-2xl sm:text-3xl text-red-600 dark:text-brand-orange'
+                          : 'text-base sm:text-lg text-brand-orange-dark dark:text-brand-orange'
+                      }`}
+                    >
+                      {item.brands[0].price}
+                    </span>
+                    <span
+                      id={`showcase-old-price-${item.id}`}
+                      class={`${isBrandOfferActive(item.brands[0]) ? '' : 'hidden'} text-xs sm:text-sm font-bold text-slate-400 dark:text-slate-500 line-through whitespace-nowrap leading-none`}
+                    >
+                      {isBrandOfferActive(item.brands[0]) ? item.brands[0].originalPrice : ''}
+                    </span>
+                  </div>
+                </div>
               </div>
 
               <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
@@ -163,6 +200,9 @@ const showcases = dbShowcases.length > 0 ? dbShowcases : defaultShowcases;
                     data-showcase={item.id}
                     data-index={idx}
                     data-price={brand.price}
+                    data-original-price={brand.originalPrice ?? ''}
+                    data-has-offer={isBrandOfferActive(brand) ? '1' : '0'}
+                    data-offer-ends-at={brand.offerEndsAt ?? ''}
                     data-msg={brand.msg}
                     class={`brand-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer ${
                       idx === 0
@@ -197,11 +237,72 @@ const showcases = dbShowcases.length > 0 ? dbShowcases : defaultShowcases;
   </div>
 </section>
 
-<script define:vars={{ whatsappPhone: cleanPhone }}>
+<script define:vars={{ whatsappPhone: cleanPhone, showcaseIds }}>
   const activeClasses = ['bg-brand-navy', 'dark:bg-brand-orange', 'text-white', 'shadow-xs'];
   const inactiveClasses = ['bg-slate-100', 'dark:bg-slate-800', 'hover:bg-slate-200', 'dark:hover:bg-slate-700', 'text-slate-700', 'dark:text-slate-200'];
-  const showcaseIds = ['10', '45', 'kit'];
-  const state = Object.fromEntries(showcaseIds.map((id) => [id, { index: 0, pauseUntil: 0 }]));
+  const state = Object.fromEntries(showcaseIds.map((id) => [id, { index: 0, pauseUntil: 0, offerEndsAt: null }]));
+
+  function formatRemaining(ms) {
+    if (ms <= 0) return null;
+    const totalSecs = Math.floor(ms / 1000);
+    const days = Math.floor(totalSecs / 86400);
+    const hours = Math.floor((totalSecs % 86400) / 3600);
+    const mins = Math.floor((totalSecs % 3600) / 60);
+    const secs = totalSecs % 60;
+    const pad = (n) => String(n).padStart(2, '0');
+    if (days > 0) return `${days}d ${pad(hours)}h ${pad(mins)}m`;
+    if (hours > 0) return `${pad(hours)}h ${pad(mins)}m ${pad(secs)}s`;
+    return `${pad(mins)}m ${pad(secs)}s`;
+  }
+
+  function updateShowcaseOfferUI(id, btn) {
+    if (!btn) return;
+    const price = btn.getAttribute('data-price') || '';
+    const originalPrice = btn.getAttribute('data-original-price') || '';
+    const endsAt = btn.getAttribute('data-offer-ends-at') || '';
+    const notExpired = !endsAt || new Date(endsAt).getTime() > Date.now();
+    const hasOffer = btn.getAttribute('data-has-offer') === '1' && Boolean(originalPrice) && notExpired;
+
+    const priceWrap = document.getElementById(`showcase-price-wrap-${id}`);
+    const priceEl = document.getElementById(`showcase-price-${id}`);
+    const oldPriceEl = document.getElementById(`showcase-old-price-${id}`);
+    const offerBarEl = document.getElementById(`showcase-offer-bar-${id}`);
+    const cdEl = document.getElementById(`showcase-countdown-${id}`);
+
+    if (priceEl) {
+      priceEl.textContent = hasOffer ? price : (originalPrice || price);
+      priceEl.className = `font-heading font-black whitespace-nowrap leading-none ${
+        hasOffer
+          ? 'text-2xl sm:text-3xl text-red-600 dark:text-brand-orange'
+          : 'text-base sm:text-lg text-brand-orange-dark dark:text-brand-orange'
+      }`;
+    }
+    if (priceWrap) {
+      priceWrap.className = hasOffer
+        ? 'inline-flex items-start gap-1.5'
+        : 'inline-flex items-baseline gap-2 rounded-full px-3.5 py-1 border bg-orange-50 dark:bg-orange-950/50 border-orange-200 dark:border-orange-800/60';
+    }
+    if (oldPriceEl) {
+      oldPriceEl.textContent = hasOffer ? originalPrice : '';
+      oldPriceEl.classList.toggle('hidden', !hasOffer);
+    }
+    if (offerBarEl) offerBarEl.classList.toggle('hidden', !hasOffer);
+
+    state[id].offerEndsAt = hasOffer && endsAt ? endsAt : null;
+    if (cdEl) {
+      if (state[id].offerEndsAt) {
+        const remText = formatRemaining(new Date(state[id].offerEndsAt).getTime() - Date.now());
+        if (remText) {
+          cdEl.textContent = `⏱ Termina en ${remText}`;
+          cdEl.classList.remove('hidden');
+        } else {
+          cdEl.classList.add('hidden');
+        }
+      } else {
+        cdEl.classList.add('hidden');
+      }
+    }
+  }
 
   function showSlide(id, targetIdx) {
     const slides = document.querySelectorAll(`.showcase-slide[data-slide="${id}"]`);
@@ -234,14 +335,35 @@ const showcases = dbShowcases.length > 0 ? dbShowcases : defaultShowcases;
 
     const activeBtn = buttons[idx];
     const msg = activeBtn?.getAttribute('data-msg');
-    const price = activeBtn?.getAttribute('data-price');
-    const priceEl = document.getElementById(`showcase-price-${id}`);
-    if (priceEl && price) priceEl.textContent = price;
+    updateShowcaseOfferUI(id, activeBtn);
     const waBtn = document.getElementById(`showcase-wa-${id}`);
     if (waBtn && msg) {
       waBtn.setAttribute('href', `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(msg)}`);
     }
   }
+
+  // Inicializar estado de oferta/contador en cada vitrina
+  showcaseIds.forEach((id) => {
+    const firstBtn = document.querySelector(`.brand-btn[data-showcase="${id}"][data-index="0"]`);
+    if (firstBtn) updateShowcaseOfferUI(id, firstBtn);
+  });
+
+  // Ticker de cuenta regresiva cada segundo
+  setInterval(() => {
+    showcaseIds.forEach((id) => {
+      const endsAt = state[id]?.offerEndsAt;
+      if (!endsAt) return;
+      const cdEl = document.getElementById(`showcase-countdown-${id}`);
+      const remText = formatRemaining(new Date(endsAt).getTime() - Date.now());
+      if (!remText) {
+        const activeBtn = document.querySelector(`.brand-btn[data-showcase="${id}"][data-index="${state[id].index}"]`);
+        updateShowcaseOfferUI(id, activeBtn);
+      } else if (cdEl) {
+        cdEl.textContent = `⏱ Termina en ${remText}`;
+        cdEl.classList.remove('hidden');
+      }
+    });
+  }, 1000);
 
   document.querySelectorAll('.brand-btn').forEach((btn) => {
     btn.addEventListener('click', () => {

@@ -3,7 +3,7 @@ import { json } from './db';
 
 const COOKIE_NAME = 'lg_admin';
 // shortcut: secreto de respaldo solo para dev local; definir SESSION_SECRET en .env en producción
-const SECRET = process.env.SESSION_SECRET;
+const SECRET = process.env.SESSION_SECRET ?? import.meta.env.SESSION_SECRET;
 
 if (!SECRET || SECRET.length < 32) {
   throw new Error('SESSION_SECRET no configurado o inseguro');

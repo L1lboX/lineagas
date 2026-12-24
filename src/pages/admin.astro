@@ -70,40 +70,64 @@ import Logo from '../components/common/Logo.astro';
     <div id="dashboard-view" class="hidden min-h-screen pb-16">
       <!-- Cabecera fija Navy con Logo blanco, navegación y acciones -->
       <header class="sticky top-0 z-30 bg-gradient-to-r from-brand-navy via-[#18237a] to-[#0f1754] text-white shadow-md">
-        <div class="mx-auto flex max-w-site flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div class="flex items-center gap-3">
+        <div class="mx-auto flex max-w-site items-center justify-between gap-3 px-4 py-3 sm:px-6">
+          <div class="flex items-center gap-2.5 sm:gap-3">
             <a href="#dashboard-view" class="flex items-center">
               <Logo variant="light" size="sm" />
             </a>
-            <span class="hidden sm:inline-block h-6 w-px bg-white/20"></span>
-            <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-white/95">Panel Admin</span>
+            <span class="hidden sm:inline-block h-5 w-px bg-white/20"></span>
+            <span class="hidden sm:inline text-xs sm:text-sm font-extrabold uppercase tracking-wide text-white/95">Panel Admin</span>
           </div>
 
-          <nav class="order-3 flex w-full items-center gap-1.5 overflow-x-auto pt-1 md:order-2 md:w-auto md:pt-0 text-xs font-bold">
-            <a href="#sec-marcas" class="shrink-0 rounded-full bg-white/10 px-3.5 py-1.5 text-white hover:bg-brand-orange transition">Marcas</a>
-            <a href="#sec-productos" class="shrink-0 rounded-full bg-white/10 px-3.5 py-1.5 text-white hover:bg-brand-orange transition">Productos</a>
-            <a href="#sec-telefonos" class="shrink-0 rounded-full bg-white/10 px-3.5 py-1.5 text-white hover:bg-brand-orange transition">Teléfonos</a>
-            <a href="#sec-publicidad" class="shrink-0 rounded-full bg-white/10 px-3.5 py-1.5 text-white hover:bg-brand-orange transition">Publicidad</a>
+          <nav class="hidden md:flex items-center gap-1.5 text-xs font-bold">
+            <a href="#sec-marcas" class="rounded-full bg-white/10 px-3.5 py-1.5 text-white hover:bg-brand-orange transition">Marcas</a>
+            <a href="#sec-productos" class="rounded-full bg-white/10 px-3.5 py-1.5 text-white hover:bg-brand-orange transition">Productos</a>
+            <a href="#sec-telefonos" class="rounded-full bg-white/10 px-3.5 py-1.5 text-white hover:bg-brand-orange transition">Teléfonos</a>
+            <a href="#sec-publicidad" class="rounded-full bg-white/10 px-3.5 py-1.5 text-white hover:bg-brand-orange transition">Publicidad</a>
           </nav>
 
-          <div class="order-2 flex items-center gap-2 md:order-3">
+          <div class="flex items-center gap-1.5 sm:gap-2">
             <a
               href="/"
-              class="inline-flex items-center gap-1.5 rounded-btn border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-bold text-white hover:bg-white/20 transition"
+              class="inline-flex items-center gap-1 rounded-btn border border-white/20 bg-white/10 px-2.5 py-1.5 sm:px-3 text-[11px] sm:text-xs font-bold text-white hover:bg-white/20 transition whitespace-nowrap"
             >
               <span>Ver tienda</span>
-              <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <svg class="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
               </svg>
             </a>
             <button
               id="logout-btn"
               type="button"
-              class="rounded-btn bg-brand-orange px-3.5 py-1.5 text-xs font-bold text-white hover:bg-brand-orange-dark transition cursor-pointer"
+              class="rounded-btn bg-brand-orange px-2.5 py-1.5 sm:px-3.5 text-[11px] sm:text-xs font-bold text-white hover:bg-brand-orange-dark transition cursor-pointer whitespace-nowrap"
             >
               Salir
             </button>
+            <button
+              id="admin-menu-btn"
+              type="button"
+              aria-label="Abrir menú"
+              aria-expanded="false"
+              class="flex md:hidden h-8 w-8 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-white hover:bg-white/20 transition cursor-pointer"
+            >
+              <svg id="admin-menu-icon-open" class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+              <svg id="admin-menu-icon-close" class="hidden h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
           </div>
+        </div>
+
+        <!-- Menú desplegable móvil (solo secciones) -->
+        <div id="admin-mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#0f1754]/95 px-4 py-3">
+          <nav class="grid grid-cols-2 gap-2 text-xs font-bold">
+            <a href="#sec-marcas" class="admin-mobile-link rounded-xl bg-white/10 px-3 py-2.5 text-center text-white hover:bg-brand-orange transition">Marcas</a>
+            <a href="#sec-productos" class="admin-mobile-link rounded-xl bg-white/10 px-3 py-2.5 text-center text-white hover:bg-brand-orange transition">Productos</a>
+            <a href="#sec-telefonos" class="admin-mobile-link rounded-xl bg-white/10 px-3 py-2.5 text-center text-white hover:bg-brand-orange transition">Teléfonos</a>
+            <a href="#sec-publicidad" class="admin-mobile-link rounded-xl bg-white/10 px-3 py-2.5 text-center text-white hover:bg-brand-orange transition">Publicidad</a>
+          </nav>
         </div>
       </header>
 
@@ -256,7 +280,25 @@ import Logo from '../components/common/Logo.astro';
                 <label for="prod-descuento" class="mb-1 block text-xs font-bold text-brand-navy">Precio oferta (opcional)</label>
                 <input id="prod-descuento" type="number" step="0.10" min="0" placeholder="Vacío si no tiene" class="w-full rounded-btn border border-border bg-white px-3 py-2.5 text-sm font-semibold focus:border-brand-orange focus:outline-none" />
               </div>
-              <div class="sm:col-span-2">
+              <div>
+                <label class="mb-1 block text-xs font-bold text-brand-navy">Duración de oferta (opcional)</label>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <label class="flex flex-col rounded-btn border border-border bg-white px-2.5 py-1.5 focus-within:border-brand-orange">
+                    <span class="text-[10px] font-bold uppercase text-content-muted">Días</span>
+                    <input id="prod-oferta-dias" type="number" step="1" min="0" placeholder="0" class="w-full bg-transparent text-sm font-bold text-brand-navy focus:outline-none" />
+                  </label>
+                  <label class="flex flex-col rounded-btn border border-border bg-white px-2.5 py-1.5 focus-within:border-brand-orange">
+                    <span class="text-[10px] font-bold uppercase text-content-muted">Horas</span>
+                    <input id="prod-oferta-horas" type="number" step="1" min="0" max="23" placeholder="0" class="w-full bg-transparent text-sm font-bold text-brand-navy focus:outline-none" />
+                  </label>
+                  <label class="flex flex-col rounded-btn border border-border bg-white px-2.5 py-1.5 focus-within:border-brand-orange">
+                    <span class="text-[10px] font-bold uppercase text-content-muted">Minutos</span>
+                    <input id="prod-oferta-minutos" type="number" step="1" min="0" max="59" placeholder="0" class="w-full bg-transparent text-sm font-bold text-brand-navy focus:outline-none" />
+                  </label>
+                </div>
+                <p id="prod-oferta-actual" class="mt-1 hidden text-[11px] font-semibold text-brand-orange-dark"></p>
+              </div>
+              <div class="sm:col-span-2 lg:col-span-1">
                 <label for="prod-file" class="mb-1 block text-xs font-bold text-brand-navy">Imagen (Máx. 2 MB)</label>
                 <input id="prod-file" type="file" accept="image/png,image/jpeg,image/webp" class="w-full rounded-btn border border-border bg-white px-2.5 py-2 text-xs file:mr-2.5 file:rounded-md file:border-0 file:bg-brand-soft file:px-3 file:py-1 file:text-xs file:font-bold file:text-brand-navy hover:file:bg-brand-orange hover:file:text-white" />
                 <p class="mt-1.5 inline-flex items-center gap-1.5 rounded-md border border-orange-200 bg-orange-50 px-2.5 py-1 text-[11px] font-bold text-brand-orange-dark">
@@ -270,7 +312,8 @@ import Logo from '../components/common/Logo.astro';
               <div id="prod-preview-wrap" class="w-full sm:max-w-md rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs">
                 <p class="mb-2 text-[10px] font-bold uppercase tracking-wider text-content-muted">Vista previa en tienda</p>
                 <div class="flex items-center gap-3.5 sm:gap-4">
-                  <div class="flex h-24 w-24 sm:h-28 sm:w-28 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-100 bg-surface-soft p-2">
+                  <div class="relative flex h-24 w-24 sm:h-28 sm:w-28 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-100 bg-surface-soft p-2">
+                    <span id="prod-preview-ribbon" class="hidden pointer-events-none absolute -left-7 top-2.5 w-24 -rotate-45 bg-gradient-to-r from-red-600 to-brand-orange py-0.5 text-center text-[8px] font-black uppercase tracking-wider text-white shadow">Oferta</span>
                     <img id="prod-preview-img" src="" alt="Vista previa" class="hidden h-full w-full object-contain" />
                     <span id="prod-preview-empty" class="text-xs text-center leading-tight text-slate-400">Sin foto</span>
                   </div>
@@ -282,9 +325,9 @@ import Logo from '../components/common/Logo.astro';
                     <p id="prod-preview-title" class="font-heading text-sm sm:text-base font-extrabold text-brand-navy leading-snug">
                       Solgas 10 kg Normal
                     </p>
-                    <div class="flex items-baseline gap-2">
-                      <span id="prod-preview-price" class="font-heading text-lg font-black text-brand-orange">S/ 0.00</span>
-                      <span id="prod-preview-old-price" class="hidden text-xs font-semibold text-slate-400 line-through"></span>
+                    <div class="flex flex-wrap items-start gap-x-2 gap-y-0.5">
+                      <span id="prod-preview-price" class="font-heading text-lg font-black text-brand-orange whitespace-nowrap leading-none">S/ 0.00</span>
+                      <span id="prod-preview-old-price" class="hidden text-xs font-semibold text-slate-400 line-through whitespace-nowrap leading-none"></span>
                     </div>
                     <p id="prod-preview-label" class="text-[11px] leading-snug text-content-muted">Selecciona una imagen</p>
                   </div>
@@ -344,6 +387,12 @@ import Logo from '../components/common/Logo.astro';
                   <input id="ad-title" type="text" placeholder="Ej: Promo balón 10 kg diciembre" class="w-full rounded-btn border border-border bg-surface-soft px-3.5 py-2.5 text-sm focus:border-brand-orange focus:bg-white focus:outline-none" />
                 </div>
 
+                <div>
+                  <label for="ad-link" class="mb-1.5 block text-xs font-bold text-brand-navy">Link WhatsApp (opcional)</label>
+                  <input id="ad-link" type="url" placeholder="Ej: https://wa.me/51927089151?text=Hola" class="w-full rounded-btn border border-border bg-surface-soft px-3.5 py-2.5 text-sm focus:border-brand-orange focus:bg-white focus:outline-none" />
+                  <p class="mt-1 text-[11px] text-content-muted">Al hacer clic en el popup, redirigirá a este enlace.</p>
+                </div>
+
                 <label for="ad-file" class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-surface-soft px-4 py-10 text-center transition hover:border-brand-orange hover:bg-orange-50/40">
                   <svg class="mb-2 h-9 w-9 text-brand-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -401,6 +450,7 @@ import Logo from '../components/common/Logo.astro';
         categoria: 'balon_10kg_normal' | 'balon_10kg_premium' | 'balon_45kg' | 'kit';
         precio: number | string;
         precio_descuento: number | string | null;
+        oferta_fin?: string | null;
         url_imagen: string;
         activo: boolean;
       }
@@ -416,6 +466,7 @@ import Logo from '../components/common/Logo.astro';
       interface Publicidad {
         id: number;
         titulo: string;
+        enlace?: string | null;
         url_imagen: string;
         activo: boolean;
       }
@@ -468,7 +519,7 @@ import Logo from '../components/common/Logo.astro';
       function updateKpis() {
         const activeBrands = marcas.filter((m) => m.activo).length;
         const activeProds = productos.filter((p) => p.activo).length;
-        const offers = productos.filter((p) => p.activo && p.precio_descuento !== null && p.precio_descuento !== '').length;
+        const offers = productos.filter((p) => p.activo && p.precio_descuento !== null && p.precio_descuento !== '' && (!p.oferta_fin || new Date(p.oferta_fin).getTime() > Date.now())).length;
 
         $<HTMLElement>('kpi-brands').textContent = `${activeBrands} / ${marcas.length}`;
         $<HTMLElement>('kpi-products').textContent = String(activeProds);
@@ -641,10 +692,32 @@ import Logo from '../components/common/Logo.astro';
         }
       });
 
-      $<HTMLButtonElement>('logout-btn').addEventListener('click', async () => {
+      async function doLogout() {
         await fetch('/api/login', { method: 'DELETE' }).catch(() => {});
         dashboardView.classList.add('hidden');
         loginView.classList.remove('hidden');
+      }
+
+      $<HTMLButtonElement>('logout-btn').addEventListener('click', doLogout);
+
+      const mobileMenuBtn = $<HTMLButtonElement>('admin-menu-btn');
+      const mobileMenu = $<HTMLElement>('admin-mobile-menu');
+      const menuIconOpen = $<HTMLElement>('admin-menu-icon-open');
+      const menuIconClose = $<HTMLElement>('admin-menu-icon-close');
+
+      function setMobileMenu(open: boolean) {
+        mobileMenu.classList.toggle('hidden', !open);
+        menuIconOpen.classList.toggle('hidden', open);
+        menuIconClose.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      mobileMenuBtn.addEventListener('click', () => {
+        setMobileMenu(mobileMenu.classList.contains('hidden'));
+      });
+
+      document.querySelectorAll('.admin-mobile-link').forEach((link) => {
+        link.addEventListener('click', () => setMobileMenu(false));
       });
 
       // Si ya tiene sesión activa en cookie, abre directo el dashboard
@@ -802,16 +875,19 @@ import Logo from '../components/common/Logo.astro';
         const priceEl = $<HTMLElement>('prod-preview-price');
         const oldPriceEl = $<HTMLElement>('prod-preview-old-price');
         const offerBadge = $<HTMLElement>('prod-preview-offer-badge');
+        const offerRibbon = $<HTMLElement>('prod-preview-ribbon');
 
         if (descuento !== null && descuento > 0 && descuento < precio) {
           priceEl.textContent = `S/ ${descuento.toFixed(2)}`;
           oldPriceEl.textContent = `S/ ${precio.toFixed(2)}`;
           oldPriceEl.classList.remove('hidden');
           offerBadge.classList.remove('hidden');
+          offerRibbon.classList.remove('hidden');
         } else {
           priceEl.textContent = `S/ ${precio.toFixed(2)}`;
           oldPriceEl.classList.add('hidden');
           offerBadge.classList.add('hidden');
+          offerRibbon.classList.add('hidden');
         }
       }
 
@@ -879,9 +955,24 @@ import Logo from '../components/common/Logo.astro';
         $<HTMLFormElement>('product-form').reset();
         $<HTMLElement>('prod-form-title').textContent = 'Agregar nuevo producto';
         $<HTMLButtonElement>('prod-cancel-edit').classList.add('hidden');
+        $<HTMLElement>('prod-oferta-actual').classList.add('hidden');
+        $<HTMLElement>('prod-oferta-actual').textContent = '';
         prodTempImg = '';
         prodSelectedFile = null;
         setProductPreview('');
+      }
+
+      function formatOfferTimeLeft(ofertaFin?: string | null): { text: string; expired: boolean } | null {
+        if (!ofertaFin) return null;
+        const diff = new Date(ofertaFin).getTime() - Date.now();
+        if (diff <= 0) return { text: 'Oferta vencida', expired: true };
+        const totalMin = Math.ceil(diff / 60000);
+        const days = Math.floor(totalMin / 1440);
+        const hours = Math.floor((totalMin % 1440) / 60);
+        const mins = totalMin % 60;
+        if (days > 0) return { text: `${days}d ${hours}h`, expired: false };
+        if (hours > 0) return { text: `${hours}h ${mins}m`, expired: false };
+        return { text: `${mins}m`, expired: false };
       }
 
       $<HTMLButtonElement>('prod-cancel-edit').addEventListener('click', resetProductForm);
@@ -892,6 +983,12 @@ import Logo from '../components/common/Logo.astro';
           const marcaLabel = p.marca_nombre || marcas.find((m) => m.id === p.marca_id)?.nombre || 'Genérico';
           const title = formatProductTitle(p);
           const hasOffer = p.precio_descuento !== null && p.precio_descuento !== '';
+          const offerTime = hasOffer ? formatOfferTimeLeft(p.oferta_fin) : null;
+          const offerBadgeHtml = !hasOffer
+            ? ''
+            : offerTime?.expired
+              ? '<span class="rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-bold text-slate-600">OFERTA VENCIDA</span>'
+              : `<span class="rounded-full bg-orange-100 px-2 py-0.5 text-[10px] font-extrabold text-brand-orange-dark">OFERTA${offerTime ? ` · ${offerTime.text}` : ''}</span>`;
           return `
             <div class="flex flex-col gap-3 rounded-xl border border-slate-200 bg-surface-soft/70 p-3.5 transition hover:border-brand-orange/40 lg:flex-row lg:items-center lg:justify-between">
               <div class="flex items-center gap-3.5">
@@ -901,7 +998,7 @@ import Logo from '../components/common/Logo.astro';
                 <div>
                   <div class="flex flex-wrap items-center gap-2">
                     <span class="text-sm font-extrabold text-brand-navy">${title}</span>
-                    ${hasOffer ? '<span class="rounded-full bg-orange-100 px-2 py-0.5 text-[10px] font-extrabold text-brand-orange-dark">OFERTA</span>' : ''}
+                    ${offerBadgeHtml}
                     <span class="rounded-full px-2 py-0.5 text-[10px] font-bold ${p.activo ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-200 text-slate-600'}">${p.activo ? 'Visible' : 'Oculto'}</span>
                   </div>
                   <span class="mt-1 inline-block rounded-md bg-brand-soft px-2 py-0.5 text-[11px] font-bold text-brand-navy">${marcaLabel} · ${CAT_LABELS[p.categoria]}</span>
@@ -979,6 +1076,20 @@ import Logo from '../components/common/Logo.astro';
             $<HTMLSelectElement>('prod-categoria').value = p.categoria;
             $<HTMLInputElement>('prod-precio').value = String(p.precio);
             $<HTMLInputElement>('prod-descuento').value = p.precio_descuento ? String(p.precio_descuento) : '';
+            $<HTMLInputElement>('prod-oferta-dias').value = '';
+            $<HTMLInputElement>('prod-oferta-horas').value = '';
+            $<HTMLInputElement>('prod-oferta-minutos').value = '';
+            const offerActualEl = $<HTMLElement>('prod-oferta-actual');
+            const offerInfo = p.precio_descuento ? formatOfferTimeLeft(p.oferta_fin) : null;
+            if (offerInfo) {
+              offerActualEl.textContent = offerInfo.expired
+                ? 'Vencida · ingresa una nueva duración para reactivarla'
+                : `Vence en ${offerInfo.text} (llena arriba solo si deseas cambiarla)`;
+              offerActualEl.classList.remove('hidden');
+            } else {
+              offerActualEl.classList.add('hidden');
+              offerActualEl.textContent = '';
+            }
             $<HTMLElement>('prod-form-title').textContent = `Editando: ${formatProductTitle(p)}`;
             $<HTMLButtonElement>('prod-cancel-edit').classList.remove('hidden');
             setProductPreview(p.url_imagen || '', 'Imagen actual (elige otra si deseas cambiarla)');
@@ -1019,9 +1130,21 @@ import Logo from '../components/common/Logo.astro';
         const precio = Number($<HTMLInputElement>('prod-precio').value);
         const descRaw = $<HTMLInputElement>('prod-descuento').value;
         const precioDescuento = descRaw ? Number(descRaw) : null;
+        const diasRaw = $<HTMLInputElement>('prod-oferta-dias').value.trim();
+        const horasRaw = $<HTMLInputElement>('prod-oferta-horas').value.trim();
+        const minsRaw = $<HTMLInputElement>('prod-oferta-minutos').value.trim();
+        const hasDhmInput = diasRaw !== '' || horasRaw !== '' || minsRaw !== '';
+        const dNum = Number(diasRaw || 0);
+        const hNum = Number(horasRaw || 0);
+        const mNum = Number(minsRaw || 0);
+        const totalMs = (dNum * 86400 + hNum * 3600 + mNum * 60) * 1000;
 
         if (precioDescuento !== null && precioDescuento >= precio) {
           showToast('El precio oferta debe ser menor al precio normal', true);
+          return;
+        }
+        if (hasDhmInput && ([dNum, hNum, mNum].some((n) => !Number.isFinite(n) || n < 0) || totalMs <= 0)) {
+          showToast('Ingresa días, horas o minutos válidos mayores a 0', true);
           return;
         }
         if (!idRaw && !prodSelectedFile && !offlineDemo) {
@@ -1030,6 +1153,12 @@ import Logo from '../components/common/Logo.astro';
         }
 
         if (offlineDemo) {
+          const prevOfferFin = idRaw ? productos.find((p) => p.id === Number(idRaw))?.oferta_fin ?? null : null;
+          const oferta_fin = precioDescuento === null
+            ? null
+            : hasDhmInput
+              ? new Date(Date.now() + totalMs).toISOString()
+              : prevOfferFin;
           const payload = {
             id: idRaw ? Number(idRaw) : undefined,
             marca_id: marcaId,
@@ -1037,6 +1166,7 @@ import Logo from '../components/common/Logo.astro';
             categoria,
             precio,
             precio_descuento: precioDescuento,
+            oferta_fin,
             url_imagen: prodTempImg || (idRaw ? productos.find((p) => p.id === Number(idRaw))?.url_imagen ?? '' : ''),
           };
           if (payload.id) {
@@ -1052,6 +1182,11 @@ import Logo from '../components/common/Logo.astro';
           form.append('categoria', categoria);
           form.append('precio', String(precio));
           form.append('precio_descuento', descRaw);
+          if (hasDhmInput) {
+            form.append('oferta_dias', String(dNum));
+            form.append('oferta_horas', String(hNum));
+            form.append('oferta_minutos', String(mNum));
+          }
           if (prodSelectedFile) form.append('imagen', prodSelectedFile);
 
           const saved = await api<Producto>('/api/productos', {
@@ -1138,10 +1273,12 @@ import Logo from '../components/common/Logo.astro';
         const preview = $<HTMLImageElement>('ad-preview');
         const empty = $<HTMLElement>('ad-empty');
         const title = $<HTMLInputElement>('ad-title');
+        const link = $<HTMLInputElement>('ad-link');
         const active = $<HTMLInputElement>('ad-active');
 
         if (publicidad) {
           title.value = publicidad.titulo || '';
+          link.value = publicidad.enlace || '';
           active.checked = Boolean(publicidad.activo);
           const img = adTempImg || publicidad.url_imagen;
           if (img) {
@@ -1192,19 +1329,25 @@ import Logo from '../components/common/Logo.astro';
       $<HTMLFormElement>('ad-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const titulo = $<HTMLInputElement>('ad-title').value.trim();
+        const enlace = $<HTMLInputElement>('ad-link').value.trim();
         const activo = $<HTMLInputElement>('ad-active').checked;
         const url_imagen = adTempImg || publicidad?.url_imagen || '';
+        if (enlace && !/^(https?:\/\/|\/)/i.test(enlace)) {
+          showToast('El enlace debe empezar con https://, http:// o /', true);
+          return;
+        }
         if (!url_imagen && !adSelectedFile) {
           showToast('Selecciona una imagen para el banner (máx. 2 MB)', true);
           return;
         }
 
         if (offlineDemo) {
-          publicidad = { id: publicidad?.id ?? 1, titulo, url_imagen, activo };
+          publicidad = { id: publicidad?.id ?? 1, titulo, enlace: enlace || null, url_imagen, activo };
         } else {
           const form = new FormData();
           if (publicidad?.id) form.append('id', String(publicidad.id));
           form.append('titulo', titulo);
+          form.append('enlace', enlace);
           form.append('activo', String(activo));
           if (adSelectedFile) form.append('imagen', adSelectedFile);
 

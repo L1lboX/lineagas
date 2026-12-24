@@ -236,11 +236,27 @@ const structuredData = {
           >
             ✕
           </button>
-          <img
-            src={publicidad.imgUrl}
-            alt={publicidad.titulo}
-            class="block h-auto max-h-[82vh] w-full object-contain"
-          />
+          {publicidad.enlace ? (
+            <a
+              href={publicidad.enlace}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={publicidad.titulo}
+              class="block cursor-pointer"
+            >
+              <img
+                src={publicidad.imgUrl}
+                alt={publicidad.titulo}
+                class="block h-auto max-h-[82vh] w-full object-contain"
+              />
+            </a>
+          ) : (
+            <img
+              src={publicidad.imgUrl}
+              alt={publicidad.titulo}
+              class="block h-auto max-h-[82vh] w-full object-contain"
+            />
+          )}
         </div>
       </div>
       <script is:inline>

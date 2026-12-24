@@ -1,11 +1,14 @@
 import type { RowDataPacket } from 'mysql2/promise';
-import { pool } from './db';
+import { ensureSchemaColumns, pool } from './db';
 import { site, type GasBrand } from '../data/site';
 
 export interface StoreShowcaseItem {
   label: string;
   name: string;
   price: string;
+  originalPrice?: string;
+  hasOffer?: boolean;
+  offerEndsAt?: string | null;
   img: string;
   alt: string;
   msg: string;
@@ -22,6 +25,7 @@ export interface StoreShowcase {
 export interface StorePublicidad {
   id: number;
   titulo: string;
+  enlace: string | null;
   imgUrl: string;
 }
 
@@ -50,6 +54,7 @@ export async function getStoreData(): Promise<StoreData> {
   if (!pool) return fallback;
 
   try {
+    await ensureSchemaColumns();
     const [telRows] = await pool.query<RowDataPacket[]>(
       'SELECT numero, whatsapp, activo FROM telefonos ORDER BY id ASC'
     );
@@ -61,7 +66,9 @@ export async function getStoreData(): Promise<StoreData> {
 
     const [prodRows] = await pool.query<RowDataPacket[]>(
       `SELECT p.id, p.marca_id, m.nombre AS marca_nombre, p.categoria,
-              p.precio, p.precio_descuento, p.actualizado_en
+              p.precio, p.precio_descuento,
+              DATE_FORMAT(p.oferta_fin, '%Y-%m-%dT%H:%i:%sZ') AS oferta_fin,
+              p.actualizado_en
        FROM productos p
        LEFT JOIN marcas m ON m.id = p.marca_id
        WHERE p.activo = TRUE AND (m.id IS NULL OR m.activo = TRUE)
@@ -69,13 +76,17 @@ export async function getStoreData(): Promise<StoreData> {
     );
 
     const [adRows] = await pool.query<RowDataPacket[]>(
-      'SELECT id, titulo, actualizado_en FROM publicidad WHERE activo = TRUE ORDER BY id DESC LIMIT 1'
+      'SELECT id, titulo, enlace, actualizado_en FROM publicidad WHERE activo = TRUE ORDER BY id DESC LIMIT 1'
     );
     const ad = adRows[0];
+    const adEnlace = ad?.enlace && /^(https?:\/\/|\/)/i.test(String(ad.enlace).trim())
+      ? String(ad.enlace).trim()
+      : null;
     const publicidad: StorePublicidad | null = ad
       ? {
           id: Number(ad.id),
           titulo: String(ad.titulo || 'Publicidad Línea Gas'),
+          enlace: adEnlace,
           imgUrl: `/api/imagen?tipo=publicidad&id=${ad.id}&v=${ad.actualizado_en ? new Date(ad.actualizado_en).getTime() : Date.now()}`,
         }
       : null;
@@ -85,15 +96,25 @@ export async function getStoreData(): Promise<StoreData> {
       return { whatsappNumber, phoneNumber, brands: site.brands, showcases: [], publicidad };
     }
 
+    const nowMs = Date.now();
     const mapped = prodRows.map((p) => {
-      const ts = p.actualizado_en ? new Date(p.actualizado_en).getTime() : Date.now();
-      const effectivePrice = Number(p.precio_descuento ?? p.precio);
+      const ts = p.actualizado_en ? new Date(p.actualizado_en).getTime() : nowMs;
+      const basePrice = Number(p.precio);
+      const discPrice = p.precio_descuento !== null && p.precio_descuento !== '' ? Number(p.precio_descuento) : null;
+      const offerEndsAt = p.oferta_fin ? String(p.oferta_fin) : null;
+      const offerNotExpired = !offerEndsAt || new Date(offerEndsAt).getTime() > nowMs;
+      const hasOffer = discPrice !== null && discPrice > 0 && discPrice < basePrice && offerNotExpired;
+      const effectivePrice = hasOffer ? discPrice : basePrice;
       return {
         id: Number(p.id),
         marcaNombre: p.marca_nombre ? String(p.marca_nombre) : 'Genérico',
         categoria: String(p.categoria),
         price: effectivePrice,
+        originalPrice: basePrice,
+        hasOffer,
+        offerEndsAt: hasOffer ? offerEndsAt : null,
         formattedPrice: formatSoles(effectivePrice),
+        formattedOriginalPrice: hasOffer ? formatSoles(basePrice) : undefined,
         imgUrl: `/api/imagen?tipo=producto&id=${p.id}&v=${ts}`,
       };
     });
@@ -122,6 +143,9 @@ export async function getStoreData(): Promise<StoreData> {
           label: p.marcaNombre,
           name: `${p.marcaNombre} 10 kg`,
           price: p.formattedPrice,
+          originalPrice: p.formattedOriginalPrice,
+          hasOffer: p.hasOffer,
+          offerEndsAt: p.offerEndsAt,
           img: p.imgUrl,
           alt: `Balón de gas 10 kg ${p.marcaNombre} a domicilio en Chiclayo`,
           msg: `Hola Línea Gas, deseo pedir un balón de 10 kg ${p.marcaNombre} a domicilio en Chiclayo.`,
@@ -138,6 +162,9 @@ export async function getStoreData(): Promise<StoreData> {
           label: p.marcaNombre,
           name: `${p.marcaNombre} 45 kg Industrial`,
           price: p.formattedPrice,
+          originalPrice: p.formattedOriginalPrice,
+          hasOffer: p.hasOffer,
+          offerEndsAt: p.offerEndsAt,
           img: p.imgUrl,
           alt: `Cilindro de gas 45 kg ${p.marcaNombre} Industrial en Chiclayo`,
           msg: `Hola Línea Gas, deseo cotizar cilindros de 45 kg de ${p.marcaNombre} para mi negocio en Chiclayo.`,
@@ -154,6 +181,9 @@ export async function getStoreData(): Promise<StoreData> {
           label: `Kit ${p.marcaNombre}`,
           name: `Kit Regulador ${p.marcaNombre}`,
           price: p.formattedPrice,
+          originalPrice: p.formattedOriginalPrice,
+          hasOffer: p.hasOffer,
+          offerEndsAt: p.offerEndsAt,
           img: p.imgUrl,
           alt: `Kit de regulador y válvula de gas ${p.marcaNombre} en Chiclayo`,
           msg: `Hola Línea Gas, deseo pedir el Kit de Regulador y accesorios de ${p.marcaNombre} para Chiclayo.`,
@@ -196,6 +226,9 @@ export async function getStoreData(): Promise<StoreData> {
               }),
               name: `${brandName} 10 kg Regular`,
               price: m10.price,
+              originalPrice: m10.hasOffer ? m10.originalPrice : undefined,
+              hasOffer: m10.hasOffer,
+              offerEndsAt: m10.offerEndsAt,
               image: m10.imgUrl,
             },
           } : {}),
@@ -212,6 +245,9 @@ export async function getStoreData(): Promise<StoreData> {
               }),
               name: `${brandName} 10 kg Premium`,
               price: m10p.price,
+              originalPrice: m10p.hasOffer ? m10p.originalPrice : undefined,
+              hasOffer: m10p.hasOffer,
+              offerEndsAt: m10p.offerEndsAt,
               image: m10p.imgUrl,
             },
           } : {}),
@@ -228,6 +264,9 @@ export async function getStoreData(): Promise<StoreData> {
               }),
               name: `${brandName} 45 kg Industrial`,
               price: m45.price,
+              originalPrice: m45.hasOffer ? m45.originalPrice : undefined,
+              hasOffer: m45.hasOffer,
+              offerEndsAt: m45.offerEndsAt,
               image: m45.imgUrl,
             },
           } : {}),

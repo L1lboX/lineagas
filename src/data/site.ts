@@ -7,6 +7,9 @@ export interface GasProduct {
   description: string;
   badge: string;
   price: number;
+  originalPrice?: number;
+  hasOffer?: boolean;
+  offerEndsAt?: string | null;
   image: string;
   isPlaceholder: boolean;
 }

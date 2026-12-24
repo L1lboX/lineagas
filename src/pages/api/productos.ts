@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import type { ResultSetHeader, RowDataPacket } from 'mysql2/promise';
-import { dbError, getPool, json, parseImageFile } from '../../lib/db';
+import { dbError, ensureSchemaColumns, getPool, json, parseImageFile } from '../../lib/db';
 import { requireAuth } from '../../lib/auth';
 
 export const prerender = false;
@@ -13,8 +13,52 @@ function parsePrice(val: unknown): number | null {
   return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : NaN;
 }
 
+const UNIT_MS: Record<string, number> = {
+  minutos: 60 * 1000,
+  horas: 60 * 60 * 1000,
+  dias: 24 * 60 * 60 * 1000,
+};
+
+function toMysqlDatetime(date: Date): string {
+  return date.toISOString().slice(0, 19).replace('T', ' ');
+}
+
+function resolveOfertaFin(
+  body: Record<string, unknown>,
+  hasDiscount: boolean | undefined
+): string | null | undefined {
+  if (hasDiscount === false) return null;
+  const hasDhm =
+    body.oferta_dias !== undefined ||
+    body.oferta_horas !== undefined ||
+    body.oferta_minutos !== undefined;
+  if (hasDhm) {
+    const d = Number(body.oferta_dias || 0);
+    const h = Number(body.oferta_horas || 0);
+    const m = Number(body.oferta_minutos || 0);
+    if ([d, h, m].some((n) => !Number.isFinite(n) || n < 0)) return undefined;
+    const totalMs = (d * 86400 + h * 3600 + m * 60) * 1000;
+    if (totalMs <= 0) return undefined;
+    return toMysqlDatetime(new Date(Date.now() + totalMs));
+  }
+  const durStr = body.oferta_duracion === null || body.oferta_duracion === undefined ? '' : String(body.oferta_duracion).trim();
+  if (durStr !== '') {
+    const dur = Number(durStr);
+    const unidad = String(body.oferta_unidad ?? 'dias');
+    const ms = UNIT_MS[unidad];
+    if (!Number.isFinite(dur) || dur <= 0 || !ms) return undefined;
+    return toMysqlDatetime(new Date(Date.now() + dur * ms));
+  }
+  if (body.oferta_fin === undefined) return undefined;
+  const finStr = body.oferta_fin === null ? '' : String(body.oferta_fin).trim();
+  if (!finStr) return null;
+  const parsed = new Date(finStr);
+  return Number.isNaN(parsed.getTime()) ? undefined : toMysqlDatetime(parsed);
+}
+
 function mapProduct(row: RowDataPacket) {
   const ts = row.actualizado_en ? new Date(row.actualizado_en).getTime() : Date.now();
+  const ofertaFinIso = row.oferta_fin ? String(row.oferta_fin) : null;
   return {
     id: row.id,
     marca_id: row.marca_id,
@@ -22,6 +66,7 @@ function mapProduct(row: RowDataPacket) {
     categoria: row.categoria,
     precio: row.precio,
     precio_descuento: row.precio_descuento,
+    oferta_fin: ofertaFinIso,
     url_imagen: `/api/imagen?tipo=producto&id=${row.id}&v=${ts}`,
     activo: Boolean(row.activo),
     orden: row.orden,
@@ -30,9 +75,12 @@ function mapProduct(row: RowDataPacket) {
 
 export const GET: APIRoute = async () => {
   try {
+    await ensureSchemaColumns();
     const [rows] = await getPool().query<RowDataPacket[]>(
       `SELECT p.id, p.marca_id, m.nombre AS marca_nombre, p.categoria,
-              p.precio, p.precio_descuento, p.activo, p.orden, p.actualizado_en
+              p.precio, p.precio_descuento,
+              DATE_FORMAT(p.oferta_fin, '%Y-%m-%dT%H:%i:%sZ') AS oferta_fin,
+              p.activo, p.orden, p.actualizado_en
        FROM productos p
        LEFT JOIN marcas m ON m.id = p.marca_id
        ORDER BY p.orden ASC, p.id ASC`
@@ -47,6 +95,7 @@ export const POST: APIRoute = async ({ request }) => {
   const denied = requireAuth(request);
   if (denied) return denied;
   try {
+    await ensureSchemaColumns();
     const form = await request.formData();
     const categoria = String(form.get('categoria') ?? '');
     const precio = parsePrice(form.get('precio'));
@@ -60,18 +109,32 @@ export const POST: APIRoute = async ({ request }) => {
       return json({ error: 'El precio de descuento debe ser menor al precio normal' }, 400);
     }
 
+    const ofertaFin = resolveOfertaFin(
+      {
+        oferta_dias: form.get('oferta_dias') ?? undefined,
+        oferta_horas: form.get('oferta_horas') ?? undefined,
+        oferta_minutos: form.get('oferta_minutos') ?? undefined,
+        oferta_duracion: form.get('oferta_duracion') ?? undefined,
+        oferta_unidad: form.get('oferta_unidad') ?? undefined,
+        oferta_fin: form.has('oferta_fin') ? form.get('oferta_fin') : undefined,
+      },
+      precioDescuento !== null
+    ) ?? null;
+
     const parsedImg = await parseImageFile(form.get('imagen'));
     if ('error' in parsedImg) return json({ error: parsedImg.error }, 400);
 
     const pool = getPool();
     const [res] = await pool.query<ResultSetHeader>(
-      `INSERT INTO productos (marca_id, categoria, precio, precio_descuento, imagen, imagen_tipo, activo, orden)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      [marcaId, categoria, precio, precioDescuento, parsedImg.buffer, parsedImg.mime, true, 0]
+      `INSERT INTO productos (marca_id, categoria, precio, precio_descuento, oferta_fin, imagen, imagen_tipo, activo, orden)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [marcaId, categoria, precio, precioDescuento, ofertaFin, parsedImg.buffer, parsedImg.mime, true, 0]
     );
     const [rows] = await pool.query<RowDataPacket[]>(
       `SELECT p.id, p.marca_id, m.nombre AS marca_nombre, p.categoria,
-              p.precio, p.precio_descuento, p.activo, p.orden, p.actualizado_en
+              p.precio, p.precio_descuento,
+              DATE_FORMAT(p.oferta_fin, '%Y-%m-%dT%H:%i:%sZ') AS oferta_fin,
+              p.activo, p.orden, p.actualizado_en
        FROM productos p LEFT JOIN marcas m ON m.id = p.marca_id
        WHERE p.id = ?`,
       [res.insertId]
@@ -86,6 +149,7 @@ export const PATCH: APIRoute = async ({ request }) => {
   const denied = requireAuth(request);
   if (denied) return denied;
   try {
+    await ensureSchemaColumns();
     const contentType = request.headers.get('content-type') ?? '';
     const isMultipart = contentType.includes('multipart/form-data');
 
@@ -101,6 +165,12 @@ export const PATCH: APIRoute = async ({ request }) => {
         categoria: form.get('categoria'),
         precio: form.get('precio'),
         precio_descuento: form.get('precio_descuento'),
+        oferta_dias: form.get('oferta_dias') ?? undefined,
+        oferta_horas: form.get('oferta_horas') ?? undefined,
+        oferta_minutos: form.get('oferta_minutos') ?? undefined,
+        oferta_duracion: form.get('oferta_duracion') ?? undefined,
+        oferta_unidad: form.get('oferta_unidad') ?? undefined,
+        oferta_fin: form.has('oferta_fin') ? form.get('oferta_fin') : undefined,
       };
       fileEntry = form.get('imagen');
     } else {
@@ -135,6 +205,9 @@ export const PATCH: APIRoute = async ({ request }) => {
     }
     if (precio !== undefined) addSet('precio', precio);
     if (precioDescuento !== undefined) addSet('precio_descuento', precioDescuento);
+    const hasDiscount = precioDescuento === undefined ? undefined : precioDescuento !== null;
+    const ofertaFin = resolveOfertaFin(body, hasDiscount);
+    if (ofertaFin !== undefined) addSet('oferta_fin', ofertaFin);
     if (typeof body.activo === 'boolean') addSet('activo', body.activo);
 
     if (fileEntry instanceof File && fileEntry.size > 0) {
@@ -156,7 +229,9 @@ export const PATCH: APIRoute = async ({ request }) => {
 
     const [rows] = await pool.query<RowDataPacket[]>(
       `SELECT p.id, p.marca_id, m.nombre AS marca_nombre, p.categoria,
-              p.precio, p.precio_descuento, p.activo, p.orden, p.actualizado_en
+              p.precio, p.precio_descuento,
+              DATE_FORMAT(p.oferta_fin, '%Y-%m-%dT%H:%i:%sZ') AS oferta_fin,
+              p.activo, p.orden, p.actualizado_en
        FROM productos p LEFT JOIN marcas m ON m.id = p.marca_id
        WHERE p.id = ?`,
       [id]

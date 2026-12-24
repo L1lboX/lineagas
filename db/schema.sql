@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS productos (
   categoria VARCHAR(40) NOT NULL,
   precio DECIMAL(10, 2) NOT NULL,
   precio_descuento DECIMAL(10, 2) NULL,
+  oferta_fin DATETIME NULL,
   imagen LONGBLOB NOT NULL,
   imagen_tipo VARCHAR(30) NOT NULL,
   activo BOOLEAN DEFAULT TRUE,
@@ -46,6 +47,7 @@ CREATE TABLE IF NOT EXISTS telefonos (
 CREATE TABLE IF NOT EXISTS publicidad (
   id INT AUTO_INCREMENT PRIMARY KEY,
   titulo VARCHAR(100) NOT NULL,
+  enlace VARCHAR(500) NULL,
   imagen LONGBLOB NOT NULL,
   imagen_tipo VARCHAR(30) NOT NULL,
   activo BOOLEAN DEFAULT FALSE,

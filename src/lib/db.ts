@@ -1,11 +1,41 @@
-import mysql, { type Pool } from 'mysql2/promise';
+import mysql, { type Pool, type RowDataPacket } from 'mysql2/promise';
 
-const connectionString = process.env.DATABASE_URL;
+const connectionString = process.env.DATABASE_URL ?? import.meta.env.DATABASE_URL;
 
 // shortcut: pool global en memoria; en serverless conviene limitar conexiones o usar un proxy MySQL
 export const pool: Pool | null = connectionString
   ? mysql.createPool(connectionString)
   : null;
+
+let schemaReadyPromise: Promise<void> | null = null;
+
+export async function ensureSchemaColumns(): Promise<void> {
+  if (!pool) return;
+  if (!schemaReadyPromise) {
+    schemaReadyPromise = (async () => {
+      try {
+        const [cols] = await pool.query<RowDataPacket[]>(
+          `SELECT TABLE_NAME, COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
+           WHERE TABLE_SCHEMA = DATABASE()
+             AND ((TABLE_NAME = 'productos' AND COLUMN_NAME = 'oferta_fin')
+               OR (TABLE_NAME = 'publicidad' AND COLUMN_NAME = 'enlace'))`
+        );
+        const hasOfertaFin = cols.some((c) => c.TABLE_NAME === 'productos' && c.COLUMN_NAME === 'oferta_fin');
+        const hasEnlace = cols.some((c) => c.TABLE_NAME === 'publicidad' && c.COLUMN_NAME === 'enlace');
+        if (!hasOfertaFin) {
+          await pool.query('ALTER TABLE productos ADD COLUMN oferta_fin DATETIME NULL AFTER precio_descuento');
+        }
+        if (!hasEnlace) {
+          await pool.query('ALTER TABLE publicidad ADD COLUMN enlace VARCHAR(500) NULL AFTER titulo');
+        }
+      } catch (err) {
+        console.error('[SchemaCheck]', err instanceof Error ? err.message : err);
+        schemaReadyPromise = null;
+      }
+    })();
+  }
+  await schemaReadyPromise;
+}
 
 export function getPool(): Pool {
   if (!pool) {

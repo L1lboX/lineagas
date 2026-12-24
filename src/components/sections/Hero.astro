@@ -17,6 +17,12 @@ const {
 const contact = { ...site.contact, whatsappNumber, phoneNumber };
 const initialBrand = brands[0];
 const initialProduct = initialBrand.products.regular ?? initialBrand.products.premium ?? initialBrand.products.industrial45!;
+const initialHasOffer = Boolean(
+  initialProduct.hasOffer &&
+  initialProduct.originalPrice !== undefined &&
+  initialProduct.originalPrice > initialProduct.price &&
+  (!initialProduct.offerEndsAt || new Date(initialProduct.offerEndsAt).getTime() > Date.now())
+);
 const cleanTel = phoneNumber.replace(/[^\d+]/g, '');
 ---
 
@@ -133,8 +139,15 @@ const cleanTel = phoneNumber.replace(/[^\d+]/g, '');
             </div>
 
             <!-- 2. Visualización Dinámica del Balón y Presentación (Espaciado cómodo en móvil y laptop) -->
-            <div class="mt-4 grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-5 items-center bg-surface-soft dark:bg-slate-800/70 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80">
-              
+            <div class="mt-4 relative overflow-hidden grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-5 items-center bg-surface-soft dark:bg-slate-800/70 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80">
+              <!-- Cinta diagonal de Oferta en esquina -->
+              <div
+                id="hero-offer-ribbon"
+                class={`${initialHasOffer ? '' : 'hidden'} pointer-events-none absolute -left-8 top-4 z-20 w-32 -rotate-45 bg-gradient-to-r from-red-600 to-brand-orange py-1 text-center text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-white shadow-md`}
+              >
+                Oferta
+              </div>
+
               <!-- Imagen del Balón -->
               <div class="sm:col-span-5 flex flex-col items-center justify-center py-1">
                 <div id="hero-image-container" class="relative z-10 w-full h-40 sm:h-[180px] flex items-center justify-center transition-all duration-300">
@@ -158,15 +171,27 @@ const cleanTel = phoneNumber.replace(/[^\d+]/g, '');
                   <span id="hero-capacity-badge" class="rounded-full bg-slate-200/80 dark:bg-slate-700 px-2.5 py-0.5 text-[10px] font-bold text-slate-700 dark:text-slate-200">
                     10 kg
                   </span>
+                  <span
+                    id="hero-offer-countdown"
+                    class="hidden inline-flex items-center gap-1 text-[11px] sm:text-xs font-extrabold text-red-600 dark:text-red-400 tabular-nums"
+                  ></span>
                 </div>
 
-                <div class="flex items-baseline justify-between gap-2 flex-wrap">
+                <div class="flex items-baseline justify-between gap-2">
                   <p id="hero-product-title" class="font-heading text-sm sm:text-base font-extrabold text-brand-navy dark:text-white leading-snug">
                     {initialProduct.name}
                   </p>
-                  <span id="hero-product-price" class="font-heading text-lg sm:text-xl font-black text-brand-orange-dark dark:text-brand-orange whitespace-nowrap">
-                    S/ {initialProduct.price.toFixed(2)}
-                  </span>
+                  <div class="flex items-start justify-end gap-1 shrink-0">
+                    <span id="hero-product-price" class={`font-heading ${initialHasOffer ? 'text-lg sm:text-xl text-red-600 dark:text-brand-orange' : 'text-lg sm:text-xl text-brand-orange-dark dark:text-brand-orange'} font-black whitespace-nowrap leading-none`}>
+                      S/ {initialProduct.price.toFixed(2)}
+                    </span>
+                    <span
+                      id="hero-product-old-price"
+                      class={`${initialHasOffer ? '' : 'hidden'} text-[10px] sm:text-[11px] font-bold text-slate-400 dark:text-slate-500 line-through whitespace-nowrap leading-none`}
+                    >
+                      {initialHasOffer && initialProduct.originalPrice !== undefined ? `S/ ${initialProduct.originalPrice.toFixed(2)}` : ''}
+                    </span>
+                  </div>
                 </div>
 
                 <!-- Botones de Presentación -->
@@ -287,6 +312,9 @@ const cleanTel = phoneNumber.replace(/[^\d+]/g, '');
   const capacityBadge = document.getElementById('hero-capacity-badge');
   const productTitle = document.getElementById('hero-product-title');
   const productPrice = document.getElementById('hero-product-price');
+  const productOldPrice = document.getElementById('hero-product-old-price');
+  const offerRibbon = document.getElementById('hero-offer-ribbon');
+  const offerCountdown = document.getElementById('hero-offer-countdown');
   const orderButtonText = document.getElementById('hero-submit-order-text');
   const productImg = document.getElementById('hero-product-img');
   const imageContainer = document.getElementById('hero-image-container');
@@ -295,6 +323,38 @@ const cleanTel = phoneNumber.replace(/[^\d+]/g, '');
   const qtyPlus = document.getElementById('hero-qty-plus');
   const addressInput = document.getElementById('hero-order-address');
   const orderButton = document.getElementById('hero-submit-order');
+  let activeOfferEndsAt = null;
+  let countdownTimer = null;
+
+  function formatRemaining(ms) {
+    if (ms <= 0) return null;
+    const totalSecs = Math.floor(ms / 1000);
+    const days = Math.floor(totalSecs / 86400);
+    const hours = Math.floor((totalSecs % 86400) / 3600);
+    const mins = Math.floor((totalSecs % 3600) / 60);
+    const secs = totalSecs % 60;
+    const pad = (n) => String(n).padStart(2, '0');
+    if (days > 0) return `${days}d ${pad(hours)}h ${pad(mins)}m`;
+    if (hours > 0) return `${pad(hours)}h ${pad(mins)}m ${pad(secs)}s`;
+    return `${pad(mins)}m ${pad(secs)}s`;
+  }
+
+  function renderCountdown() {
+    if (!offerCountdown || !activeOfferEndsAt) {
+      offerCountdown?.classList.add('hidden');
+      return;
+    }
+    const rem = new Date(activeOfferEndsAt).getTime() - Date.now();
+    const label = formatRemaining(rem);
+    if (!label) {
+      activeOfferEndsAt = null;
+      if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+      updateUI();
+      return;
+    }
+    offerCountdown.textContent = `⏱ ${label}`;
+    offerCountdown.classList.remove('hidden');
+  }
 
   function updateUI() {
     const hasRegular = Boolean(currentBrand.products.regular);
@@ -324,27 +384,49 @@ const cleanTel = phoneNumber.replace(/[^\d+]/g, '');
     if (tier45Btn) tier45Btn.style.display = has45 ? '' : 'none';
 
     // 1. Título, Precio y Producto
-    let currentProductName = '';
-    let currentProductImage = currentBrand.image;
-    let currentProductPrice = 0;
-
+    let selectedProduct = null;
     if (is45 && currentBrand.products.industrial45) {
-      currentProductName = currentBrand.products.industrial45.name;
-      currentProductImage = currentBrand.products.industrial45.image || currentBrand.image45 || currentBrand.image;
-      currentProductPrice = currentBrand.products.industrial45.price;
+      selectedProduct = currentBrand.products.industrial45;
     } else if (isPremium && currentBrand.products.premium) {
-      currentProductName = currentBrand.products.premium.name;
-      currentProductImage = currentBrand.products.premium.image || currentBrand.image;
-      currentProductPrice = currentBrand.products.premium.price;
+      selectedProduct = currentBrand.products.premium;
     } else if (currentBrand.products.regular) {
-      currentProductName = currentBrand.products.regular.name;
-      currentProductImage = currentBrand.products.regular.image || currentBrand.image;
-      currentProductPrice = currentBrand.products.regular.price;
+      selectedProduct = currentBrand.products.regular;
+    }
+
+    const currentProductName = selectedProduct?.name || '';
+    const currentProductImage = selectedProduct?.image || (is45 ? currentBrand.image45 : '') || currentBrand.image;
+    const rawOfferEndsAt = selectedProduct?.offerEndsAt || null;
+    const offerActive = Boolean(
+      selectedProduct?.hasOffer &&
+      selectedProduct?.originalPrice > selectedProduct?.price &&
+      (!rawOfferEndsAt || new Date(rawOfferEndsAt).getTime() > Date.now())
+    );
+    const currentProductPrice = offerActive
+      ? Number(selectedProduct?.price || 0)
+      : Number(selectedProduct?.originalPrice || selectedProduct?.price || 0);
+    const currentOriginalPrice = offerActive ? Number(selectedProduct?.originalPrice || 0) : 0;
+
+    if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+    activeOfferEndsAt = offerActive ? rawOfferEndsAt : null;
+
+    if (offerRibbon) offerRibbon.classList.toggle('hidden', !offerActive);
+    if (productOldPrice) {
+      productOldPrice.textContent = offerActive ? `S/ ${currentOriginalPrice.toFixed(2)}` : '';
+      productOldPrice.classList.toggle('hidden', !offerActive);
+    }
+    if (activeOfferEndsAt) {
+      renderCountdown();
+      countdownTimer = window.setInterval(renderCountdown, 1000);
+    } else {
+      offerCountdown?.classList.add('hidden');
     }
 
     const total = (currentProductPrice * currentQty).toFixed(2);
     if (productTitle) productTitle.textContent = currentProductName;
-    if (productPrice) productPrice.textContent = currentQty > 1 ? `S/ ${currentProductPrice.toFixed(2)} c/u` : `S/ ${currentProductPrice.toFixed(2)}`;
+    if (productPrice) {
+      productPrice.textContent = currentQty > 1 ? `S/ ${currentProductPrice.toFixed(2)} c/u` : `S/ ${currentProductPrice.toFixed(2)}`;
+      productPrice.className = `font-heading text-lg sm:text-xl ${offerActive ? 'text-red-600 dark:text-brand-orange' : 'text-brand-orange-dark dark:text-brand-orange'} font-black whitespace-nowrap leading-none`;
+    }
     if (orderButtonText) {
       orderButtonText.innerHTML = currentQty > 1
         ? `Pedir Delivery por WhatsApp · <span class="whitespace-nowrap">Total: S/ ${total}</span>`
