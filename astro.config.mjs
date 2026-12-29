@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import node from '@astrojs/node';
 
 export default defineConfig({
-  site: 'https://lineagascix.com',
+  site: 'https://lineagas.com',
   output: 'server',
   adapter: node({
     mode: 'middleware',

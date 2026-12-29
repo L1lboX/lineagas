@@ -31,7 +31,7 @@ const {
 } = Astro.props;
 
 // Construcción de URLs dinámicas para Canonical, Open Graph y Schemas
-const siteUrl = Astro.site ? Astro.site.origin : (site.seo.siteUrl || "https://lineagascix.com");
+const siteUrl = Astro.site ? Astro.site.origin : (site.seo.siteUrl || "https://lineagas.com");
 const canonicalURL = canonical 
   ? new URL(canonical, siteUrl) 
   : new URL(Astro.url.pathname, siteUrl);
