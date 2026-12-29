@@ -34,7 +34,7 @@ export const site = {
   tagline: "La energía que necesitas, más cerca de ti.",
   isDemo: true,
   seo: {
-    siteUrl: "https://lineagascix.com",
+    siteUrl: "https://lineagas.com",
     title: "Línea Gas | Balón de Gas a Domicilio en Chiclayo y Distritos",
     description: "Pide tu balón de gas a domicilio en Chiclayo y Lambayeque. Entrega rápida de 10 kg Regular, Premium y 45 kg Industrial de Costagas, Solgas y Sipán Gas. ¡Pide por WhatsApp!",
     ogImage: "/images/og-preview.png",
